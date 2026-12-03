@@ -37,22 +37,11 @@ The system exposes the following public API to external consumers:
 
 ## Dependencies
 
-The Template DotNet Library has zero runtime NuGet dependencies — it is implemented exclusively
-against the .NET Base Class Library. The following OTS items are used for building and verifying
-this system (not consumed at runtime); see *OTS Integration Design* (`docs/design/ots.md`) and
-each item's dedicated design document for details:
-
-- **BuildMark** — generates build-notes documentation; see *BuildMark Design*
-- **FileAssert** — validates generated documents against acceptance criteria; see
-  *FileAssert Design*
-- **Pandoc** — converts Markdown documentation to HTML; see *Pandoc Design*
-- **ReqStream** — enforces requirements-to-test traceability; see *ReqStream Design*
-- **ReviewMark** — enforces file review coverage and currency; see *ReviewMark Design*
-- **SarifMark** — converts CodeQL SARIF results to markdown; see *SarifMark Design*
-- **SonarMark** — generates SonarCloud quality reports; see *SonarMark Design*
-- **VersionMark** — captures and publishes tool-version information; see *VersionMark Design*
-- **WeasyPrint** — converts HTML documentation to PDF; see *WeasyPrint Design*
-- **xUnit** — executes unit and integration tests; see *xUnit Design*
+The Template DotNet Library has no runtime OTS items and no Shared Packages: it is implemented
+exclusively against the .NET Base Class Library, and its package references (analyzers, SourceLink,
+SBOM generation, and Polyfill) are private build-time assets that do not flow to consumers. The OTS
+tools that build, test, and document the library never ship; they are the parts of the `Toolchain`
+described in *OTS Integration Design* (`docs/design/ots.md`).
 
 ## Risk Control Measures
 

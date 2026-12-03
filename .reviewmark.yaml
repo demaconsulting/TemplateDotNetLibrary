@@ -119,86 +119,126 @@ reviews:
   - id: OTS-BuildMark
     title: Review that BuildMark Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/buildmark.yaml"                                 # OTS requirements
-      - "docs/design/ots/buildmark.md"                                      # OTS integration design
-      - "docs/verification/ots/buildmark.md"                               # OTS verification
+      - "docs/reqstream/ots/tools/buildmark.yaml"                   # OTS requirements
+      - "docs/design/ots/tools/buildmark.md"                        # OTS integration design
+      - "docs/verification/ots/tools/buildmark.md"                  # OTS verification
+
+  # OTS-CanvasNet Review (one per OTS item)
+  - id: OTS-CanvasNet
+    title: Review that CanvasNet Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/canvasnet.yaml"                   # OTS requirements
+      - "docs/design/ots/tools/canvasnet.md"                        # OTS integration design
+      - "docs/verification/ots/tools/canvasnet.md"                  # OTS verification
 
   # OTS-FileAssert Review (one per OTS item)
   - id: OTS-FileAssert
     title: Review that FileAssert Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/fileassert.yaml"                               # OTS requirements
-      - "docs/design/ots/fileassert.md"                                    # OTS integration design
-      - "docs/verification/ots/fileassert.md"                              # OTS verification
+      - "docs/reqstream/ots/tools/fileassert.yaml"                  # OTS requirements
+      - "docs/design/ots/tools/fileassert.md"                       # OTS integration design
+      - "docs/verification/ots/tools/fileassert.md"                 # OTS verification
+
+  # OTS-LintMark Review (one per OTS item)
+  - id: OTS-LintMark
+    title: Review that LintMark Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/lintmark.yaml"                    # OTS requirements
+      - "docs/design/ots/tools/lintmark.md"                         # OTS integration design
+      - "docs/verification/ots/tools/lintmark.md"                   # OTS verification
 
   # OTS-Pandoc Review (one per OTS item)
   - id: OTS-Pandoc
     title: Review that Pandoc Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/pandoc.yaml"                                   # OTS requirements
-      - "docs/design/ots/pandoc.md"                                       # OTS integration design
-      - "docs/verification/ots/pandoc.md"                                 # OTS verification
+      - "docs/reqstream/ots/tools/pandoc.yaml"                      # OTS requirements
+      - "docs/design/ots/tools/pandoc.md"                           # OTS integration design
+      - "docs/verification/ots/tools/pandoc.md"                     # OTS verification
 
   # OTS-ReqStream Review (one per OTS item)
   - id: OTS-ReqStream
     title: Review that ReqStream Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/reqstream.yaml"                                # OTS requirements
-      - "docs/design/ots/reqstream.md"                                     # OTS integration design
-      - "docs/verification/ots/reqstream.md"                               # OTS verification
+      - "docs/reqstream/ots/tools/reqstream.yaml"                   # OTS requirements
+      - "docs/design/ots/tools/reqstream.md"                        # OTS integration design
+      - "docs/verification/ots/tools/reqstream.md"                  # OTS verification
 
   # OTS-ReviewMark Review (one per OTS item)
   - id: OTS-ReviewMark
     title: Review that ReviewMark Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/reviewmark.yaml"                               # OTS requirements
-      - "docs/design/ots/reviewmark.md"                                    # OTS integration design
-      - "docs/verification/ots/reviewmark.md"                             # OTS verification
+      - "docs/reqstream/ots/tools/reviewmark.yaml"                  # OTS requirements
+      - "docs/design/ots/tools/reviewmark.md"                       # OTS integration design
+      - "docs/verification/ots/tools/reviewmark.md"                 # OTS verification
 
   # OTS-SarifMark Review (one per OTS item)
   - id: OTS-SarifMark
     title: Review that SarifMark Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/sarifmark.yaml"                                # OTS requirements
-      - "docs/design/ots/sarifmark.md"                                     # OTS integration design
-      - "docs/verification/ots/sarifmark.md"                              # OTS verification
+      - "docs/reqstream/ots/tools/sarifmark.yaml"                   # OTS requirements
+      - "docs/design/ots/tools/sarifmark.md"                        # OTS integration design
+      - "docs/verification/ots/tools/sarifmark.md"                  # OTS verification
 
   # OTS-SonarMark Review (one per OTS item)
   - id: OTS-SonarMark
     title: Review that SonarMark Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/sonarmark.yaml"                                # OTS requirements
-      - "docs/design/ots/sonarmark.md"                                     # OTS integration design
-      - "docs/verification/ots/sonarmark.md"                              # OTS verification
+      - "docs/reqstream/ots/tools/sonarmark.yaml"                   # OTS requirements
+      - "docs/design/ots/tools/sonarmark.md"                        # OTS integration design
+      - "docs/verification/ots/tools/sonarmark.md"                  # OTS verification
+
+  # OTS-SonarScanner Review (one per OTS item)
+  - id: OTS-SonarScanner
+    title: Review that SonarScanner Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/sonarscanner.yaml"                # OTS requirements
+      - "docs/design/ots/tools/sonarscanner.md"                     # OTS integration design
+      - "docs/verification/ots/tools/sonarscanner.md"               # OTS verification
 
   # OTS-SysML2Tools Review (one per OTS item)
   - id: OTS-SysML2Tools
     title: Review that SysML2Tools Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/sysml2tools.yaml"                              # OTS requirements
-      - "docs/design/ots/sysml2tools.md"                                   # OTS integration design
-      - "docs/verification/ots/sysml2tools.md"                            # OTS verification
+      - "docs/reqstream/ots/tools/sysml2tools.yaml"                 # OTS requirements
+      - "docs/design/ots/tools/sysml2tools.md"                      # OTS integration design
+      - "docs/verification/ots/tools/sysml2tools.md"                # OTS verification
+
+  # OTS-TextLint Review (one per OTS item)
+  - id: OTS-TextLint
+    title: Review that TextLint Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/textlint.yaml"                    # OTS requirements
+      - "docs/design/ots/tools/textlint.md"                         # OTS integration design
+      - "docs/verification/ots/tools/textlint.md"                   # OTS verification
 
   # OTS-VersionMark Review (one per OTS item)
   - id: OTS-VersionMark
     title: Review that VersionMark Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/versionmark.yaml"                              # OTS requirements
-      - "docs/design/ots/versionmark.md"                                   # OTS integration design
-      - "docs/verification/ots/versionmark.md"                           # OTS verification
+      - "docs/reqstream/ots/tools/versionmark.yaml"                 # OTS requirements
+      - "docs/design/ots/tools/versionmark.md"                      # OTS integration design
+      - "docs/verification/ots/tools/versionmark.md"                # OTS verification
 
   # OTS-WeasyPrint Review (one per OTS item)
   - id: OTS-WeasyPrint
     title: Review that WeasyPrint Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/weasyprint.yaml"                              # OTS requirements
-      - "docs/design/ots/weasyprint.md"                                   # OTS integration design
-      - "docs/verification/ots/weasyprint.md"                            # OTS verification
+      - "docs/reqstream/ots/tools/weasyprint.yaml"                  # OTS requirements
+      - "docs/design/ots/tools/weasyprint.md"                       # OTS integration design
+      - "docs/verification/ots/tools/weasyprint.md"                 # OTS verification
 
   # OTS-xUnit Review (one per OTS item)
   - id: OTS-xUnit
     title: Review that xUnit Provides Required Functionality
     paths:
-      - "docs/reqstream/ots/xunit.yaml"                                   # OTS requirements
-      - "docs/design/ots/xunit.md"                                        # OTS integration design
-      - "docs/verification/ots/xunit.md"                                 # OTS verification
+      - "docs/reqstream/ots/tools/xunit.yaml"                       # OTS requirements
+      - "docs/design/ots/tools/xunit.md"                            # OTS integration design
+      - "docs/verification/ots/tools/xunit.md"                      # OTS verification
+
+  # OTS-YamlLint Review (one per OTS item)
+  - id: OTS-YamlLint
+    title: Review that YamlLint Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/yamllint.yaml"                    # OTS requirements
+      - "docs/design/ots/tools/yamllint.md"                         # OTS integration design
+      - "docs/verification/ots/tools/yamllint.md"                   # OTS verification

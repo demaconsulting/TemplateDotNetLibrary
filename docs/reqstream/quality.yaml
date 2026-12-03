@@ -36,11 +36,14 @@ sections:
           - Template-OTS-VersionMark-Lint
 
       - id: Quality-StaticAnalysis
-        title: The repository shall rely on SarifMark and SonarMark to enforce static-analysis quality gates.
+        title: >-
+          The repository shall rely on SarifMark, SonarMark, and SonarScanner to enforce
+          static-analysis quality gates.
         tags: [quality]
         justification: |
-          Code quality assurance depends on SarifMark's SARIF-based enforcement and
-          SonarMark's SonarCloud integration. This grouping requirement links those
+          Code quality assurance depends on SarifMark's SARIF-based enforcement,
+          SonarScanner's SonarCloud analysis submission, and SonarMark's SonarCloud
+          quality reporting. This grouping requirement links those
           OTS requirements to the quality root so they participate in orphan
           detection without being falsely reported as disconnected from library
           functionality.
@@ -48,6 +51,7 @@ sections:
           - Template-OTS-SarifMark
           - Template-OTS-SarifMark-Enforcement
           - Template-OTS-SonarMark
+          - Template-OTS-SonarScanner-Analysis
 
       - id: Quality-PeerReview
         title: The repository shall rely on ReviewMark to enforce peer-review tracking and reporting.
@@ -67,16 +71,20 @@ sections:
           - Template-OTS-ReviewMark-DirectoryOverride
 
       - id: Quality-DocumentationGeneration
-        title: The repository shall rely on Pandoc and WeasyPrint to generate HTML and PDF documentation.
+        title: >-
+          The repository shall rely on Pandoc, WeasyPrint, and CanvasNet to generate HTML and PDF
+          documentation.
         tags: [quality]
         justification: |
-          Documentation generation depends on Pandoc's format conversion and
-          WeasyPrint's PDF rendering. This grouping requirement links those OTS
-          requirements to the quality root so they participate in orphan detection
-          without being falsely reported as disconnected from library functionality.
+          Documentation generation depends on Pandoc's format conversion,
+          WeasyPrint's PDF rendering, and CanvasNet's Pandoc-filter diagram rendering.
+          This grouping requirement links those OTS requirements to the quality root
+          so they participate in orphan detection without being falsely reported as
+          disconnected from library functionality.
         children:
           - Template-OTS-Pandoc
           - Template-OTS-WeasyPrint
+          - Template-OTS-CanvasNet-PandocFilter
 
       - id: Quality-RequirementsTraceability
         title: >-
@@ -106,3 +114,22 @@ sections:
         children:
           - Template-OTS-SysML2Tools-Lint
           - Template-OTS-SysML2Tools-Render
+
+      - id: Quality-Linting
+        title: >-
+          The repository shall rely on YamlLint, LintMark, and TextLint to lint its YAML, Markdown,
+          and spelling on every CI run.
+        tags: [quality]
+        justification: |
+          Lint outcomes (well-formed YAML, consistent Markdown, and correct spelling)
+          keep the configuration and the compliance documents trustworthy for
+          maintainers and reviewers. This grouping requirement links the lint and
+          auto-fix tools' OTS requirements to the quality root so they participate
+          in orphan detection without being falsely reported as disconnected from
+          library functionality.
+        children:
+          - Template-OTS-YamlLint-Lint
+          - Template-OTS-YamlLint-Fix
+          - Template-OTS-LintMark-Lint
+          - Template-OTS-LintMark-Fix
+          - Template-OTS-TextLint-SpellCheck

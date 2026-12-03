@@ -13,4 +13,9 @@ package TemplateDotNetLibraryDesignViews {
     view TemplateDotNetLibraryView {
         expose TemplateDotNetLibrarySystem;
     }
+
+    view ToolchainView : InterconnectionView {
+        expose OtsTools::Toolchain;
+        filter not (@SysML::Documentation);
+    }
 }
