@@ -1,13 +1,24 @@
 ---
 # FileAssert document validation tests for TemplateDotNetLibrary.
 # Tests are tagged by document group to allow per-group execution during the build pipeline.
-# Tags: build-notes, code-quality, code-review, design, verification, user-guide, requirements.
+# Tags: sonarscanner, build-notes, code-quality, code-review, design, verification, user-guide, requirements.
 #
 # NOTE: build-notes through user-guide tests provide OTS evidence for Pandoc and WeasyPrint
 # and run before ReqStream. The requirements tests run after ReqStream and validate the
 # final outputs, but do not contribute to OTS requirements evidence.
 
 tests:
+
+  # --- SONARSCANNER ANALYSIS ---
+
+  - name: SonarScanner_AnalysisSubmitted
+    description: "SonarScanner submitted the analysis of the build to SonarCloud"
+    tags: [sonarscanner]
+    files:
+      - pattern: ".sonarqube/**/report-task.txt"
+        count: 1
+        text:
+          - contains: "ceTaskId="
 
   # --- BUILD NOTES ---
 
@@ -158,6 +169,16 @@ tests:
     tags: [design]
     files:
       - pattern: "docs/design/generated/TemplateDotNetLibraryView.svg"
+        count: 1
+        xml:
+          - query: "//*[local-name()='svg']"
+            count: 1
+
+  - name: SysML2Tools_ToolchainViewSvg
+    description: "Toolchain View diagram was rendered by SysML2Tools"
+    tags: [design]
+    files:
+      - pattern: "docs/design/generated/ToolchainView.svg"
         count: 1
         xml:
           - query: "//*[local-name()='svg']"

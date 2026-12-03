@@ -27,19 +27,25 @@ software items, specifically:
 - **TemplateDotNetLibrary (System)** — The complete .NET library template system
 - **Demo (Unit)** — Demonstration greeting class providing example functionality
 
-The following OTS items are also covered:
+The following OTS items are also covered. All of them are OTS tools that build, test, and
+document the library but never ship with it (the library has no runtime OTS items):
 
 - **BuildMark** — build-notes documentation tool
+- **CanvasNet** — Pandoc-filter diagram rendering tool
 - **FileAssert** — document assertion tool
+- **LintMark** — Markdown lint and auto-fix tool
 - **Pandoc** — Markdown-to-HTML conversion tool
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
 - **SonarMark** — SonarCloud quality report tool
+- **SonarScanner** — SonarCloud analysis submission tool
 - **SysML2Tools** — architecture model lint and diagram rendering tool
+- **TextLint** — spell-checking tool
 - **VersionMark** — tool-version documentation tool
 - **WeasyPrint** — HTML-to-PDF conversion tool
 - **xUnit** — unit-testing framework
+- **YamlLint** — YAML lint and auto-fix tool
 
 Version applicability: This design applies to all versions of the Template DotNet Library.
 
@@ -56,7 +62,9 @@ The following topics are explicitly excluded from this design documentation:
 The software structure is modeled in SysML2 under `docs/sysml2/` and rendered to the
 diagram below by SysML2Tools as part of the build pipeline. AI agents should query the
 SysML2 model directly (see the `sysml2tools-query` skill) rather than parsing this
-diagram or the prose below.
+diagram or the prose below. The system captures the shipped runtime composition only;
+the OTS tools listed in Scope never ship, so they are the parts of the `Toolchain` in
+`docs/sysml2/model/tools.sysml`, drawn in *OTS Integration Design*.
 
 ![Software Structure](SoftwareStructureView.svg)
 

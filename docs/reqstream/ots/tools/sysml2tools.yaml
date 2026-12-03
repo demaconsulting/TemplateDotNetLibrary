@@ -27,3 +27,4 @@ sections:
               - SysML2Tools_RenderSvgSelfTest
               - SysML2Tools_SoftwareStructureViewSvg
               - SysML2Tools_TemplateDotNetLibraryViewSvg
+              - SysML2Tools_ToolchainViewSvg
