@@ -21,43 +21,43 @@
       ]
     },
     "demaconsulting.sarifmark": {
-      "version": "1.4.0",
+      "version": "2.0.0-beta.2",
       "commands": [
         "sarifmark"
       ]
     },
     "demaconsulting.sonarmark": {
-      "version": "1.5.0",
+      "version": "2.0.0-beta.2",
       "commands": [
         "sonarmark"
       ]
     },
     "demaconsulting.reqstream": {
-      "version": "1.12.0",
+      "version": "2.0.0-beta.2",
       "commands": [
         "reqstream"
       ]
     },
     "demaconsulting.buildmark": {
-      "version": "1.3.0",
+      "version": "2.0.0-beta.2",
       "commands": [
         "buildmark"
       ]
     },
     "demaconsulting.versionmark": {
-      "version": "1.4.3",
+      "version": "2.0.0-beta.2",
       "commands": [
         "versionmark"
       ]
     },
     "demaconsulting.reviewmark": {
-      "version": "1.4.0",
+      "version": "2.0.0-beta.2",
       "commands": [
         "reviewmark"
       ]
     },
     "demaconsulting.fileassert": {
-      "version": "0.5.1",
+      "version": "0.6.0-beta.2",
       "commands": [
         "fileassert"
       ]
