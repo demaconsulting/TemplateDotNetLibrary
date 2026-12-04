@@ -21,69 +21,69 @@
       ]
     },
     "demaconsulting.sarifmark": {
-      "version": "2.0.0-beta.2",
+      "version": "2.0.0-beta.3",
       "commands": [
         "sarifmark"
       ]
     },
     "demaconsulting.sonarmark": {
-      "version": "2.0.0-beta.2",
+      "version": "2.0.0-beta.3",
       "commands": [
         "sonarmark"
       ]
     },
     "demaconsulting.reqstream": {
-      "version": "2.0.0-beta.2",
+      "version": "2.0.0-beta.4",
       "commands": [
         "reqstream"
       ]
     },
     "demaconsulting.buildmark": {
-      "version": "2.0.0-beta.2",
+      "version": "2.0.0-beta.3",
       "commands": [
         "buildmark"
       ]
     },
     "demaconsulting.versionmark": {
-      "version": "2.0.0-beta.2",
+      "version": "2.0.0-beta.3",
       "commands": [
         "versionmark"
       ]
     },
     "demaconsulting.reviewmark": {
-      "version": "2.0.0-beta.2",
+      "version": "2.0.0-beta.3",
       "commands": [
         "reviewmark"
       ]
     },
     "demaconsulting.fileassert": {
-      "version": "0.6.0-beta.2",
+      "version": "0.6.0-beta.3",
       "commands": [
         "fileassert"
       ]
     },
     "demaconsulting.lintmark": {
-      "version": "0.1.0-beta.4",
+      "version": "0.1.0-beta.5",
       "commands": [
         "lintmark"
       ],
       "rollForward": false
     },
     "demaconsulting.yamllint.tool": {
-      "version": "0.1.0-beta.2",
+      "version": "0.1.0-beta.4",
       "commands": [
         "yamllint"
       ],
       "rollForward": false
     },
     "demaconsulting.sysml2tools.tool": {
-      "version": "0.3.0-beta.7",
+      "version": "0.3.0-beta.8",
       "commands": [
         "sysml2tools"
       ]
     },
     "demaconsulting.textlint.tool": {
-      "version": "0.1.0-beta.6",
+      "version": "0.1.0-beta.7",
       "commands": [
         "textlint"
       ],
