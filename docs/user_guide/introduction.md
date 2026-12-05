@@ -38,7 +38,7 @@ compliance evidence is generated automatically on every CI run.
 Install the library using the .NET CLI:
 
 ```bash
-dotnet add package TemplateDotNetLibrary
+dotnet add package DemaConsulting.TemplateDotNetLibrary
 ```
 
 # Usage

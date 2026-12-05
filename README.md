@@ -39,7 +39,7 @@ This template demonstrates:
 Install the library using the .NET CLI:
 
 ```bash
-dotnet add package TemplateDotNetLibrary
+dotnet add package DemaConsulting.TemplateDotNetLibrary
 ```
 
 ## Usage
@@ -82,7 +82,7 @@ By contributing to this project, you agree that your contributions will be licen
 [badge-build]: https://img.shields.io/github/actions/workflow/status/demaconsulting/TemplateDotNetLibrary/build_on_push.yaml?style=plastic
 [badge-quality]: https://sonarcloud.io/api/project_badges/measure?project=demaconsulting_TemplateDotNetLibrary&metric=alert_status
 [badge-security]: https://sonarcloud.io/api/project_badges/measure?project=demaconsulting_TemplateDotNetLibrary&metric=security_rating
-[badge-nuget]: https://img.shields.io/nuget/v/TemplateDotNetLibrary?style=plastic
+[badge-nuget]: https://img.shields.io/nuget/v/DemaConsulting.TemplateDotNetLibrary?style=plastic
 
 <!-- Link References -->
 [link-forks]: https://github.com/demaconsulting/TemplateDotNetLibrary/network/members
@@ -92,6 +92,6 @@ By contributing to this project, you agree that your contributions will be licen
 [link-build]: https://github.com/demaconsulting/TemplateDotNetLibrary/actions/workflows/build_on_push.yaml
 [link-quality]: https://sonarcloud.io/dashboard?id=demaconsulting_TemplateDotNetLibrary
 [link-security]: https://sonarcloud.io/dashboard?id=demaconsulting_TemplateDotNetLibrary
-[link-nuget]: https://www.nuget.org/packages/TemplateDotNetLibrary
+[link-nuget]: https://www.nuget.org/packages/DemaConsulting.TemplateDotNetLibrary
 [link-continuous-compliance]: https://github.com/demaconsulting/ContinuousCompliance
 [link-contributing]: https://github.com/demaconsulting/TemplateDotNetLibrary/blob/main/CONTRIBUTING.md
