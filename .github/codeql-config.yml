@@ -2,7 +2,6 @@
 # CodeQL configuration for Template DotNet Library
 #
 # Do not scope query filters by path: GitHub ignores file-level scoping, so such a filter disables
-# the query for the whole repository. For path-handling guidance see
-# .github/standards/csharp-language.md.
+# the query for the whole repository.
 
 name: "Template DotNet Library CodeQL Config"
