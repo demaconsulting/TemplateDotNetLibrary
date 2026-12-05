@@ -1,4 +1,4 @@
-# Template DotNet Library
+# ![TemplateDotNetLibrary: Starter template for .NET class libraries][hero]
 
 [![GitHub forks][badge-forks]][link-forks]
 [![GitHub stars][badge-stars]][link-stars]
@@ -8,6 +8,14 @@
 [![Quality Gate][badge-quality]][link-quality]
 [![Security][badge-security]][link-security]
 [![NuGet][badge-nuget]][link-nuget]
+
+<!-- IMPORTANT: All links in this file must be absolute URLs.
+     This file is distributed in packages and relative links will not resolve. -->
+
+<!-- Downstream customization: make the H1 caption match the AGENTS.md project-tagline, customize
+     docs/images/hero.svg (see its TEMPLATE-DIRECTIVE comments), and run docs/images/render-hero.ps1.
+     Keep the Features bullets to 8-15 one-line user-visible capabilities, keep this README short, and put
+     reference material (API details, formats, migration notes) in the user guide, linked from Learn More. -->
 
 DEMA Consulting template project for DotNet Libraries, demonstrating best practices for building reusable .NET
 libraries.
@@ -19,20 +27,19 @@ subsystems, which inputs it takes, and which outputs it produces.
 
 ## Features
 
-This template demonstrates:
+Template DotNet Library provides:
 
-- **Simple Library Structure**: Demo class with example methods
-- **Multi-Platform Support**: Builds and runs on Windows, Linux, and macOS
-- **Multi-Runtime Support**: Targets .NET Standard 2.0, .NET 8, 9, 10, and 11
-- **xUnit v3**: Modern unit testing with xUnit framework version 3
-- **Comprehensive CI/CD**: GitHub Actions workflows with quality checks and builds
-- **Linting Enforcement**: LintMark, TextLint, and YamlLint enforced on every CI run
-- **Continuous Compliance**: Compliance evidence generated automatically on every CI run, following
-  the [Continuous Compliance][link-continuous-compliance] methodology
-- **SonarCloud Integration**: Quality gate and security analysis on every build
-- **Documentation Generation**: Automated build notes, user guide, code quality reports,
-  requirements, justifications, and trace matrix
-- **Requirements Traceability**: Requirements linked to passing tests with auto-generated trace matrix
+- 👋 **Greeting API**: `Demo.DemoMethod` returns a greeting such as `Hello, World!`
+- 🏷️ **Custom Prefix**: `new Demo("Hi")` replaces the default `Hello` prefix
+- 🔎 **Prefix Property**: `Prefix` reports the prefix an instance uses
+- 🛑 **Argument Checks**: Rejects null or empty names and prefixes with standard exceptions
+- 💬 **IntelliSense Docs**: XML documentation for every public member ships in the package
+- 🐞 **Debuggable**: Symbol package and Source Link let you step into the library source
+- 📋 **SBOM Included**: The package carries a software bill of materials
+- 🧩 **No Dependencies**: Adds no runtime package dependencies to your application
+- 🔄 **Multi-Target**: Supports .NET Standard 2.0, .NET 8, 9, 10, and 11
+- 🖥️ **Cross-Platform**: Runs on Windows, Linux, and macOS
+- 🛡️ **Continuous Compliance**: CI generates evidence using [Continuous Compliance][link-continuous-compliance]
 
 ## Installation
 
@@ -42,14 +49,28 @@ Install the library using the .NET CLI:
 dotnet add package DemaConsulting.TemplateDotNetLibrary
 ```
 
-## Usage
+## Getting Started
 
 ```csharp
 using TemplateDotNetLibrary;
 
+// Greet with the default "Hello" prefix
 var demo = new Demo();
-var result = demo.DemoMethod("World"); // result = "Hello, World!"
+Console.WriteLine(demo.DemoMethod("World")); // Hello, World!
+
+// Greet with a custom prefix
+var custom = new Demo("Hi");
+Console.WriteLine(custom.DemoMethod("Alice")); // Hi, Alice!
+Console.WriteLine(custom.Prefix);              // Hi
 ```
+
+## Learn More
+
+The [User Guide][link-guide] covers everything else:
+
+- [Basic usage][link-guide-usage]
+- [API reference for the `Demo` class][link-guide-api]
+- [Examples, including error handling][link-guide-examples]
 
 ## Documentation
 
@@ -73,8 +94,11 @@ Copyright (c) DEMA Consulting. Licensed under the MIT License. See [LICENSE][lin
 
 By contributing to this project, you agree that your contributions will be licensed under the MIT License.
 
-<!-- Badge References -->
+<!-- Image References -->
+[hero]: https://raw.githubusercontent.com/demaconsulting/TemplateDotNetLibrary/main/docs/images/hero.png
 [architecture]: https://raw.githubusercontent.com/demaconsulting/TemplateDotNetLibrary/main/docs/images/architecture.png
+
+<!-- Badge References -->
 [badge-forks]: https://img.shields.io/github/forks/demaconsulting/TemplateDotNetLibrary?style=plastic
 [badge-stars]: https://img.shields.io/github/stars/demaconsulting/TemplateDotNetLibrary?style=plastic
 [badge-contributors]: https://img.shields.io/github/contributors/demaconsulting/TemplateDotNetLibrary?style=plastic
@@ -95,3 +119,7 @@ By contributing to this project, you agree that your contributions will be licen
 [link-nuget]: https://www.nuget.org/packages/DemaConsulting.TemplateDotNetLibrary
 [link-continuous-compliance]: https://github.com/demaconsulting/ContinuousCompliance
 [link-contributing]: https://github.com/demaconsulting/TemplateDotNetLibrary/blob/main/CONTRIBUTING.md
+[link-guide]: https://github.com/demaconsulting/TemplateDotNetLibrary/blob/main/docs/user_guide/introduction.md
+[link-guide-usage]: https://github.com/demaconsulting/TemplateDotNetLibrary/blob/main/docs/user_guide/introduction.md#basic-usage
+[link-guide-api]: https://github.com/demaconsulting/TemplateDotNetLibrary/blob/main/docs/user_guide/introduction.md#api-reference
+[link-guide-examples]: https://github.com/demaconsulting/TemplateDotNetLibrary/blob/main/docs/user_guide/introduction.md#examples

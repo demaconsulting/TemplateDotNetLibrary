@@ -1,0 +1,353 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+  <!-- The README hero banner. A custom prefix, the default prefix, and a name flow into the Demo class, which
+       returns a greeting, reports its prefix, rejects null or empty arguments, and ships IntelliSense XML
+       documentation. A repository created from this template replaces this content with its own (see the
+       TEMPLATE-DIRECTIVE comments).
+       The definitions and the left panel follow the shared DEMA Consulting hero (CanvasNet and BuildMark).
+       This file is docs/images/hero.svg, beside its rendered docs/images/hero.png (matching base names, per the
+       diagram documentation standard); the files it embeds are in docs/images/hero/. -->
+  <!-- TEMPLATE-DIRECTIVE:
+       This banner is shared by every DEMA Consulting repository so that their READMEs look like one family.
+       Customize it once, when the repository is created, and then only when what it shows changes.
+
+       FIXED (do not change): the definitions (styles, gradients, glows, dot grid, filters, markers), the
+       background, the logo and the "DEMA Consulting" eyebrow, the positions and sizes of the wordmark, underline
+       bar, tagline, body, command box, and footnote, the engine pill, and the card frames and flow geometry.
+       Keep every color, glow, and the background unchanged.
+
+       PER PROJECT: the wordmark words, the tagline, the body, the command, the footnote, the engine label, and the
+       input and output cards (their labels and the small illustration inside each). Every customization point
+       below has its own TEMPLATE-DIRECTIVE comment.
+
+       RULES FOR ALL ART:
+       - Draw the card art in SVG (shapes and text); no external raster images. A card may instead embed a real
+         source file of the repository with <image href="..."> (an .mmd, .vl.json, .scad, .svg, or a document
+         page), as CanvasNet does, when the repository has a suitable one. Put every embedded file in
+         docs/images/hero/ (beside dc-logo-dark.svg) and reference it as href="hero/name.ext".
+       - Every text is at least 22px in this 1600x640 frame (the .mini and .miniMono classes are 22px).
+       - Nothing may be clipped: keep each illustration inside its card panel and each label inside its card.
+       - Delete these TEMPLATE-DIRECTIVE comments once the banner is customized; keep the short descriptive
+         comments.
+       - Then run docs/images/render-hero.ps1, look at docs/images/hero.png, and commit hero.svg, hero.png,
+         and anything added to docs/images/hero/ together. -->
+  <defs>
+    <style>
+      .word { font: bold 92px sans-serif; fill: #ffffff; }
+      .eyebrow { font: bold 25px sans-serif; fill: #a5b4fc; }
+      .tag { font: bold 36px sans-serif; fill: #f8fafc; }
+      .body { font: 25px sans-serif; fill: #cbd5e1; }
+      .cmd { font: 25px monospace; fill: #e2e8f0; }
+      .prompt { fill: #5eead4; }
+      .file { fill: #f9a8d4; }
+      .brandText { fill: url(#brand); }
+      .note { font: italic 25px sans-serif; fill: #94a3b8; }
+      .label { font: bold 25px sans-serif; fill: #f1f5f9; text-anchor: middle; }
+      .engine { font: bold 32px monospace; fill: #ffffff; }
+      .api { font: bold 25px sans-serif; fill: #c4b5fd; }
+      .card { fill: url(#glass); stroke: url(#rim); stroke-width: 1.5; filter: url(#shadow); }
+      .panel { fill: #0a1022; stroke: #ffffff; stroke-opacity: 0.06; }
+      .flow { fill: none; stroke-width: 3; stroke-linecap: round; }
+      .page { fill: #ffffff; filter: url(#paper); }
+    </style>
+
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b1f"/>
+      <stop offset="0.55" stop-color="#130f3b"/>
+      <stop offset="1" stop-color="#071a2e"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#06b6d4" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#db2777" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#db2777" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#a5b4fc" fill-opacity="0.16"/>
+    </pattern>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="engineFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0b1022"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="paper" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="blur" x="-30%" y="-150%" width="160%" height="400%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="heat" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <marker id="headPink" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#f472b6"/>
+    </marker>
+    <marker id="headAmber" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="headCyan" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="headViolet" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="headBlue" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="headMint" viewBox="0 0 10 10" refX="2.5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 L2.5,5 z" fill="#5eead4"/>
+    </marker>
+
+    <!-- The text and shapes inside the mini illustrations -->
+    <!-- TEMPLATE-DIRECTIVE: add any further classes the card art needs to this block (for example a 22px text
+         class in another color); keep the shared block above unchanged. -->
+    <style>
+      .mini { font: bold 22px sans-serif; }
+      .miniMono { font: bold 22px monospace; }
+      .bar { fill: #cbd5e1; }
+      .ink { fill: #1e293b; }
+    </style>
+  </defs>
+
+  <!-- Background: deep gradient, soft glows, and a dot grid -->
+  <rect width="1600" height="640" fill="url(#bg)"/>
+  <ellipse cx="250" cy="170" rx="420" ry="300" fill="url(#glowViolet)"/>
+  <ellipse cx="1070" cy="294" rx="420" ry="220" fill="url(#glowCyan)"/>
+  <ellipse cx="1480" cy="620" rx="380" ry="260" fill="url(#glowPink)"/>
+  <rect width="1600" height="640" fill="url(#dots)"/>
+
+  <!-- Wordmark and tagline -->
+  <image href="hero/dc-logo-dark.svg" x="46" y="54" width="50" height="50"/>
+  <text class="eyebrow" x="100" y="90">DEMA Consulting</text>
+  <!-- TEMPLATE-DIRECTIVE: the wordmark.
+       Split the project name into two words at a natural boundary (Build|Mark, Req|Stream, Canvas|Net). The
+       first word stays white at x="52"; the second gets the brand gradient (class "word brandText").
+       The second word starts exactly where the first one ends (no extra gap, as in CanvasNet and BuildMark):
+         x = 52 + 0.092 * (sum of the advance widths of the first word's letters)
+       using these Arial Bold / Liberation Sans Bold advance widths (in 1/1000 em; 92px makes 1 unit = 0.092px):
+         A 722  B 722  C 722  D 722  E 667  F 611  G 778  H 722  I 278  J 556  K 722  L 611  M 833
+         N 722  O 778  P 667  Q 778  R 722  S 667  T 611  U 722  V 667  W 944  X 667  Y 667  Z 611
+         a 556  b 611  c 556  d 611  e 556  f 333  g 611  h 611  i 278  j 278  k 556  l 278  m 889
+         n 611  o 611  p 611  q 611  r 389  s 556  t 333  u 611  v 556  w 778  x 556  y 556  z 500
+       Examples: "Canvas" = 3557 units, x = 379.2; "Build" = 2500 units, x = 282 (BuildMark uses 281.9);
+       "Tool" = 2111 units, x = 246.2. Check the result by rendering: the two words must read as one name with
+       the same spacing as the letters inside a word. The whole name must end before about x = 540 so it keeps
+       clear of the cards: at 92px that is a total of about 5300 units over both words (about 9 letters).
+       A LONGER NAME ADAPTS ITS FONT SIZE: pick the largest whole size that fits,
+         size = floor(488000 / total units), at most 92
+       set it on both words with style="font-size:{size}px", and compute the second word's x with the same
+       formula using size/1000 instead of 0.092 (x = 52 + size/1000 * first-word units). Keep y = 176 and
+       everything else unchanged. Example: "TestResults" = 5668 units, size 86 (TestResults uses 84). -->
+  <text class="word" x="52" y="176" style="font-size:62px">Template</text>
+  <text class="word brandText" x="324.2" y="176" style="font-size:62px">Library</text>
+  <rect x="58" y="200" width="132" height="6" rx="3" fill="url(#brand)"/>
+  <!-- TEMPLATE-DIRECTIVE: the tagline is a PLAIN STATEMENT of what the project is and what it produces, in two
+       short lines of at most about 25 characters each: the category on line one, input -> output on line two.
+       No promises: no "every", no superlatives, and no claim that the tests do not back.
+       Examples: "Markdown build notes from" / "GitHub or Azure DevOps." (BuildMark); "Requirements traced" /
+       "to test results." (ReqStream); "PDF and Office documents" / "as Markdown." (DocDown).
+       Line one is solid white (class "tag"); line two is solid #a5b4fc (style="fill: #a5b4fc"). No gradient
+       text in the tagline: the brand gradient is kept for the second wordmark word and the underline bar. -->
+  <text class="tag" x="56" y="266">Starter template for</text>
+  <text class="tag" x="56" y="314" style="fill: #a5b4fc">.NET class libraries.</text>
+  <!-- TEMPLATE-DIRECTIVE: the body is three factual lines of at most about 38 characters each: what goes in
+       and what comes out, in plain words. Do not repeat the tagline. Example (BuildMark): "Reads version tags,
+       pull requests and" / "issues; writes the changes, bugs fixed" / "and known issues between two versions."
+       Break the lines by hand; SVG text does not wrap. -->
+  <text class="body" x="58" y="368">A Demo class turns a prefix and a</text>
+  <text class="body" x="58" y="402">name into a greeting; replace it</text>
+  <text class="body" x="58" y="436">with your own types and API.</text>
+  <!-- TEMPLATE-DIRECTIVE: the command box shows the single most typical command.
+       ONE LINE (default, as CanvasNet): at most about 28 characters after the "$" prompt. The monospace font
+       advances 15px per character, so a part that starts N characters after x="108" is at x = 108 + 15 * N;
+       color file names and values with class "cmd file".
+       TWO LINES (as BuildMark), for a longer command: make the box 90px high, add the second line indented by
+       two characters, and move the footnote down to y="604":
+         <rect x="56" y="468" width="480" height="90" rx="12" ...same attributes as below.../>
+         <text class="cmd prompt" x="78" y="503">$</text>
+         <text class="cmd" x="108" y="503">first part of the command</text>
+         <text class="cmd" x="138" y="539">second part</text>
+         <text class="note" x="58" y="604">...</text>
+       LIBRARY repositories show a short C# call instead, without the "$" prompt: delete the prompt text, start
+       the code at x="78", and color the literal with class "cmd file", for example
+         var r = Report.Load("x");
+       Keep the box at width="480": nothing may reach the cards at x = 580. -->
+  <rect x="56" y="468" width="480" height="90" rx="12" fill="#0a1022" fill-opacity="0.8" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text class="cmd" x="78" y="503">var demo = new Demo(</text>
+  <text class="cmd file" x="378" y="503">"Hi"</text>
+  <text class="cmd" x="438" y="503">);</text>
+  <text class="cmd" x="78" y="539">demo.DemoMethod(</text>
+  <text class="cmd file" x="318" y="539">"World"</text>
+  <text class="cmd" x="423" y="539">);</text>
+  <!-- TEMPLATE-DIRECTIVE: the footnote is one short italic line (at most about 38 characters) stating a fact,
+       not a slogan: the targets, the platforms, or a notable absence, for example
+       ".NET 10 and 11 &#183; Windows, Linux, macOS" (BuildMark) or "No Node.js". If nothing short and true
+       fits, delete the line. It is at y="568" below a one-line command box and at y="604" below a two-line one. -->
+  <text class="note" x="58" y="604">.NET Standard 2.0 &#183; .NET 8, 9, 10, and 11</text>
+
+  <!-- TEMPLATE-DIRECTIVE: the right side tells the project's story from top to bottom: what goes in (input
+       cards), the project itself (the engine pill), and what comes out (output cards).
+       - TOOL repositories show the command-line flow: the files and services the tool reads, the tool, and the
+         reports or artifacts it writes (BuildMark: version tags, pull requests, issues, work items -> buildmark
+         -> Markdown notes, release notes, CI pipeline artifact, and a PDF made from them by Pandoc).
+       - OUTPUT CARDS show what the project itself produces. Anything made downstream by another tool from that
+         output (for example a PDF made by Pandoc from the tool's Markdown) must say so in its label (for example
+         "PDF via Pandoc"); never present it as the project's own output.
+       - LIBRARY repositories show what the API consumes and produces instead: the inputs are the data or files
+         the API reads, the engine is the main type or namespace with the secondary label ".NET library", and
+         the outputs are the results a caller gets back.
+       Give each card a short label (one line, centered at the card's middle, fitting inside the card) and a small
+       illustration that says the same thing as the label. Each input card has a 112px accent bar on its top
+       edge in its flow color, centered on the card. -->
+
+  <!-- Input cards -->
+  <!-- TEMPLATE-DIRECTIVE: four input slots by default, each 236px wide with 12px gaps between x = 580 and
+       x = 1560. The widths may be rebalanced to fit the art (BuildMark uses 196, 196, 196, and 356), keeping the
+       12px gaps and the span; move the accent bar (center - 56), the panel (x + 8, width - 16), the label, and the
+       flow start (both at the card's center) with the card.
+       FIVE INPUTS (as CanvasNet): cards at x = 580, 759, 938, 1117 (width 167) and 1296 (width 264), centers
+       663.5, 842.5, 1021.5, 1200.5, and 1428, flowing to the engine at x = 930, 1000, 1070, 1140, and 1210.
+       THREE INPUTS: drop a card and its flow and spread the others over the same span. -->
+  <g>
+    <rect class="card" x="580" y="40" width="318" height="160" rx="16"/>
+    <rect x="683" y="40" width="112" height="3" rx="1.5" fill="#fbbf24"/>
+    <rect class="panel" x="588" y="48" width="302" height="112" rx="10"/>
+    <!-- Input one: a custom prefix -->
+    <text class="miniMono" x="739" y="88" fill="#e2e8f0" text-anchor="middle">new Demo(prefix)</text>
+    <rect x="669" y="106" width="140" height="38" rx="8" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1.5"/>
+    <text class="miniMono" x="739" y="132" fill="#fde68a" text-anchor="middle">"Hi"</text>
+    <text class="label" x="739" y="190">Custom prefix</text>
+
+    <rect class="card" x="910" y="40" width="319" height="160" rx="16"/>
+    <rect x="1013.5" y="40" width="112" height="3" rx="1.5" fill="#22d3ee"/>
+    <rect class="panel" x="918" y="48" width="303" height="112" rx="10"/>
+    <!-- Input two: the default prefix -->
+    <text class="miniMono" x="1069.5" y="88" fill="#e2e8f0" text-anchor="middle">DefaultPrefix</text>
+    <rect x="999.5" y="106" width="140" height="38" rx="8" fill="#22d3ee" fill-opacity="0.16" stroke="#22d3ee" stroke-width="1.5"/>
+    <text class="miniMono" x="1069.5" y="132" fill="#a5f3fc" text-anchor="middle">"Hello"</text>
+    <text class="label" x="1069.5" y="190">Default prefix</text>
+
+    <rect class="card" x="1241" y="40" width="319" height="160" rx="16"/>
+    <rect x="1344.5" y="40" width="112" height="3" rx="1.5" fill="#f472b6"/>
+    <rect class="panel" x="1249" y="48" width="303" height="112" rx="10"/>
+    <!-- Input three: the name to greet -->
+    <text class="miniMono" x="1400.5" y="88" fill="#e2e8f0" text-anchor="middle">DemoMethod(name)</text>
+    <rect x="1330.5" y="106" width="140" height="38" rx="8" fill="#f472b6" fill-opacity="0.16" stroke="#f472b6" stroke-width="1.5"/>
+    <text class="miniMono" x="1400.5" y="132" fill="#fbcfe8" text-anchor="middle">"World"</text>
+    <text class="label" x="1400.5" y="190">Name</text>
+  </g>
+
+  <!-- Flows into the engine -->
+  <!-- TEMPLATE-DIRECTIVE: one flow per input card, from the card's center at y = 206 to the engine at y = 253:
+         M{center},206 C{center},236 {target},226 {target},253
+       with the four targets x = 950, 1030, 1110, and 1190 (five inputs: 930, 1000, 1070, 1140, and 1210). Keep
+       each flow, its start dot, its marker, and its card's accent bar in the same color (amber, cyan, pink, blue,
+       and violet for a fifth). -->
+  <g class="flow">
+    <path d="M739,206 C739,236 990,226 990,253" stroke="#fbbf24" marker-end="url(#headAmber)"/>
+    <path d="M1069.5,206 C1069.5,236 1070,226 1070,253" stroke="#22d3ee" marker-end="url(#headCyan)"/>
+    <path d="M1400.5,206 C1400.5,236 1150,226 1150,253" stroke="#f472b6" marker-end="url(#headPink)"/>
+  </g>
+  <g stroke="#0a1022" stroke-width="2">
+    <circle cx="739" cy="206" r="5" fill="#fbbf24"/>
+    <circle cx="1069.5" cy="206" r="5" fill="#22d3ee"/>
+    <circle cx="1400.5" cy="206" r="5" fill="#f472b6"/>
+  </g>
+  <!-- The engine -->
+  <!-- TEMPLATE-DIRECTIVE: the engine pill shows the tool's command name (or, for a library, the main type or
+       namespace) in monospace, and after the divider a secondary label: ".NET tool", ".NET library", or
+       ".NET API". The monospace name advances 19.2px per character from x = 936, so up to 9 characters fit
+       before the divider at x = 1120. For a longer name, move the divider to about 936 + 19.2 * N + 12 and the
+       secondary label 20px after it, and widen both pill rectangles so that the label ends at least 24px before
+       the right edge, keeping the pill centered at x = 1070 (x = 1070 - width / 2) and moving the icon and the name
+       with its left edge. The document icon may be replaced by another small white glyph in the same 36px tile. -->
+  <rect x="860" y="262" width="420" height="64" rx="32" fill="url(#brand)" opacity="0.55" filter="url(#blur)"/>
+  <rect x="860" y="262" width="420" height="64" rx="32" fill="url(#engineFill)" stroke="url(#brand)" stroke-width="2.5"/>
+  <rect x="884" y="276" width="36" height="36" rx="9" fill="url(#brand)"/>
+  <path d="M893 282 L906 282 L912 288 L912 306 L893 306 Z" fill="#ffffff"/>
+  <g fill="#7c3aed">
+    <rect x="897" y="290" width="11" height="2.5" rx="1.2"/>
+    <rect x="897" y="295" width="11" height="2.5" rx="1.2"/>
+    <rect x="897" y="300" width="7" height="2.5" rx="1.2"/>
+  </g>
+  <text class="engine" x="936" y="305">Demo</text>
+  <line x1="1030" y1="278" x2="1030" y2="310" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+  <text class="api" x="1050" y="303">.NET library</text>
+
+  <!-- Flows out of the engine -->
+  <!-- TEMPLATE-DIRECTIVE: one flow per output card, from the engine at x = 980, 1040, 1100, and 1160 to the
+       card's center at y = 381. Keep these as they are unless the output cards move. -->
+  <g class="flow" stroke="#5eead4">
+    <path d="M980,330 C980,356 728,356 728,381" marker-end="url(#headMint)"/>
+    <path d="M1040,330 C1040,356 999,356 999,381" marker-end="url(#headMint)"/>
+    <path d="M1100,330 C1100,356 1232,356 1232,381" marker-end="url(#headMint)"/>
+    <path d="M1160,330 C1160,356 1457,356 1457,381" marker-end="url(#headMint)"/>
+  </g>
+  <g fill="#5eead4" stroke="#0a1022" stroke-width="2">
+    <circle cx="980" cy="330" r="5"/>
+    <circle cx="1040" cy="330" r="5"/>
+    <circle cx="1100" cy="330" r="5"/>
+    <circle cx="1160" cy="330" r="5"/>
+  </g>
+
+  <!-- Output tiles -->
+  <!-- TEMPLATE-DIRECTIVE: four output slots, shared by CanvasNet and BuildMark: x = 580 (width 296), 889 (220),
+       1122 (220), and 1355 (205), centers 728, 999, 1232, and 1457. The first is the widest: put the main result
+       there. Keep each illustration inside its panel (y = 398 to 550) and the label at y = 585. -->
+  <g>
+    <!-- Output one: the greeting a caller gets back -->
+    <rect class="card" x="580" y="390" width="296" height="210" rx="16"/>
+    <rect class="panel" x="588" y="398" width="280" height="152" rx="10"/>
+    <text class="miniMono" x="606" y="438" fill="#94a3b8">// returns</text>
+    <rect x="606" y="456" width="244" height="64" rx="12" fill="#5eead4" fill-opacity="0.14" stroke="#5eead4" stroke-width="1.5"/>
+    <text class="miniMono" x="728" y="496" fill="#ccfbf1" text-anchor="middle" style="font-size:26px">"Hi, World!"</text>
+    <text class="label" x="728" y="585">Greeting</text>
+
+    <!-- Output two: the prefix the instance uses -->
+    <rect class="card" x="889" y="390" width="220" height="210" rx="16"/>
+    <rect class="panel" x="897" y="398" width="204" height="152" rx="10"/>
+    <text class="miniMono" x="999" y="450" fill="#e2e8f0" text-anchor="middle">demo.Prefix</text>
+    <rect x="939" y="474" width="120" height="38" rx="8" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-width="1.5"/>
+    <text class="miniMono" x="999" y="500" fill="#ddd6fe" text-anchor="middle">"Hi"</text>
+    <text class="label" x="999" y="585">Prefix</text>
+
+    <!-- Output three: the exceptions for null or empty arguments -->
+    <rect class="card" x="1122" y="390" width="220" height="210" rx="16"/>
+    <rect class="panel" x="1130" y="398" width="204" height="152" rx="10"/>
+    <circle cx="1232" cy="440" r="24" fill="#f87171" fill-opacity="0.2" stroke="#f87171" stroke-width="2"/>
+    <text class="mini" x="1232" y="450" fill="#fecaca" text-anchor="middle" style="font-size:30px">!</text>
+    <text class="miniMono" x="1232" y="498" fill="#fecaca" text-anchor="middle">null</text>
+    <text class="miniMono" x="1232" y="530" fill="#fecaca" text-anchor="middle">or ""</text>
+    <text class="label" x="1232" y="585">Exceptions</text>
+
+    <!-- Output four: the IntelliSense XML documentation in the package -->
+    <rect class="card" x="1355" y="390" width="205" height="210" rx="16"/>
+    <rect class="panel" x="1363" y="398" width="189" height="152" rx="10"/>
+    <circle cx="1457" cy="448" r="24" fill="url(#brand)"/>
+    <path d="M1447 434 L1462 434 L1469 441 L1469 462 L1447 462 Z" fill="#ffffff"/>
+    <rect x="1385" y="494" width="144" height="38" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text class="miniMono" x="1457" y="520" fill="#e2e8f0" text-anchor="middle">.xml</text>
+    <text class="label" x="1457" y="585">IntelliSense</text>
+  </g>
+</svg>
