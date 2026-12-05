@@ -1,4 +1,10 @@
 ---
 # CodeQL configuration for Template DotNet Library
+#
+# Every query in the suite selected by the workflow runs on the whole repository. Do not add
+# `query-filters` to silence a query for one file: query filters match query properties only,
+# so any exclude disables the query for every file in the repository. In particular,
+# `cs/path-combine` must never be filtered or suppressed; join known-relative path pieces with
+# Path.Join and resolve user-supplied paths with Path.GetFullPath(path, basePath) instead.
 
 name: "Template DotNet Library CodeQL Config"
