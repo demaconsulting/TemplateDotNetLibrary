@@ -43,8 +43,8 @@ Install the library using the .NET CLI:
 dotnet add package DemaConsulting.TemplateDotNetLibrary
 ```
 
-The package targets .NET Standard 2.0, .NET 8, 9, 10, and 11, so it runs on any .NET Standard 2.0
-runtime. It is tested on .NET Framework 4.8.1 (Windows) and on .NET 8 to 11 on Windows, Linux, and macOS.
+The package targets .NET Standard 2.0, .NET 8, 9, 10, and 11, so it runs on .NET Framework 4.8.1 and on
+.NET 8 or later. It is tested on .NET Framework 4.8.1 (Windows) and on .NET 8 to 11 on Windows, Linux, and macOS.
 
 # Usage
 
