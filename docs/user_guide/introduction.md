@@ -32,6 +32,8 @@ compliance evidence is generated automatically on every CI run.
 - **Automated Audit Documentation**: Each release ships with generated requirements, justifications,
   trace matrix, and quality reports
 - **CodeQL and SonarCloud**: Security and quality analysis runs on every build
+- **Continuous Integration**: GitHub Actions workflows run the quality checks, builds, and xUnit v3 tests
+  on Windows, Linux, and macOS
 
 # Installation
 
@@ -40,6 +42,9 @@ Install the library using the .NET CLI:
 ```bash
 dotnet add package DemaConsulting.TemplateDotNetLibrary
 ```
+
+The package targets .NET Standard 2.0, .NET 8, 9, 10, and 11, so it runs on any .NET Standard 2.0
+runtime. It is tested on .NET Framework 4.8.1 (Windows) and on .NET 8 to 11 on Windows, Linux, and macOS.
 
 # Usage
 
