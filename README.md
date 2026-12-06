@@ -37,12 +37,13 @@ Template DotNet Library provides:
 - 🐞 **Debuggable**: Symbol package and Source Link let you step into the library source
 - 📋 **SBOM Included**: The package carries a software bill of materials
 - 🧩 **No Dependencies**: Adds no runtime package dependencies to your application
-- 🔄 **Multi-Target**: Supports .NET Standard 2.0, .NET 8, 9, 10, and 11
+- 🔄 **Broad Compatibility**: Works in .NET Framework and modern .NET applications
 - 🖥️ **Cross-Platform**: Runs on Windows, Linux, and macOS
 - 🛡️ **Continuous Compliance**: CI generates evidence using [Continuous Compliance][link-continuous-compliance]
 
 ## Installation
 
+Targets .NET Standard 2.0 and .NET 8 or later; tested on .NET Framework 4.8.1 and .NET 8 or later.
 Install the library using the .NET CLI:
 
 ```bash
