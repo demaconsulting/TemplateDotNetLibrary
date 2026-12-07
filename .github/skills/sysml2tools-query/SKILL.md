@@ -11,7 +11,7 @@ system is, *why* it exists, *where its files are*, or *what it depends on*.
 
 ## Prerequisites
 
-`sysml2tools` (minimum 0.3.0-beta.7) is a local .NET tool
+`sysml2tools` (minimum 0.3.0) is a local .NET tool
 pinned in `.config/dotnet-tools.json`. Restore it once per session:
 
 ```pwsh

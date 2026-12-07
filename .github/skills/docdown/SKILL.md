@@ -48,7 +48,7 @@ Never pass `--overwrite overwrite`.
    ```
 
 For options, the output layout, per-format behavior and limits, and error messages, run
-`dotnet docdown help` (DocDown 0.3.0-beta.7+). Topics: `getting-started`, `command-line`,
+`dotnet docdown help` (DocDown 0.3.0+). Topics: `getting-started`, `command-line`,
 `output-layout`, `page-images`, `troubleshooting`, and one per format (`pdf`, `word`, `excel`,
 `powerpoint`, ...).
 

@@ -1,5 +1,5 @@
 -- canvasnet.lua: the Pandoc filter that draws models, charts, diagrams, and document pages with the canvasnet tool.
--- It needs DemaConsulting.CanvasNet.Tool 0.2.0-beta.11 or later: this shim starts "canvasnet pandoc-filter" once per
+-- It needs DemaConsulting.CanvasNet.Tool 0.2.0 or later: this shim starts "canvasnet pandoc-filter" once per
 -- document, which does all the work. Written by "dotnet canvasnet pandoc-filter --write-shim <path>"; do not edit it,
 -- write it again to update it. Reference: "dotnet canvasnet help pandoc". CANVASNET_TOOL replaces "dotnet canvasnet".
 local PROTOCOL = "1"
