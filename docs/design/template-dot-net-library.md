@@ -29,7 +29,7 @@ The system exposes the following public API to external consumers:
   empty string.
 
 | Interface | Direction | Format | Constraints |
-| --- | --- | --- | --- |
+| ------------------------------- | ----------------- | ------------------------------ | ----------------------------- |
 | `Demo()` | Inbound | Constructor call | None; always succeeds |
 | `Demo(string prefix)` | Inbound | Constructor call | `prefix` non-null, non-empty |
 | `Demo.Prefix` | Outbound | `string` property read | None; always succeeds |
