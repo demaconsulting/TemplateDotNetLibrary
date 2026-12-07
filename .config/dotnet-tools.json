@@ -21,56 +21,56 @@
       ]
     },
     "demaconsulting.sarifmark": {
-      "version": "2.0.0-beta.3",
+      "version": "2.0.0",
       "commands": [
         "sarifmark"
       ]
     },
     "demaconsulting.sonarmark": {
-      "version": "2.0.0-beta.3",
+      "version": "2.0.0",
       "commands": [
         "sonarmark"
       ]
     },
     "demaconsulting.reqstream": {
-      "version": "2.0.0-beta.4",
+      "version": "2.0.0",
       "commands": [
         "reqstream"
       ]
     },
     "demaconsulting.buildmark": {
-      "version": "2.0.0-beta.3",
+      "version": "2.0.0",
       "commands": [
         "buildmark"
       ]
     },
     "demaconsulting.versionmark": {
-      "version": "2.0.0-beta.3",
+      "version": "2.0.0",
       "commands": [
         "versionmark"
       ]
     },
     "demaconsulting.reviewmark": {
-      "version": "2.0.0-beta.3",
+      "version": "2.0.0",
       "commands": [
         "reviewmark"
       ]
     },
     "demaconsulting.fileassert": {
-      "version": "0.6.0-beta.3",
+      "version": "0.6.0",
       "commands": [
         "fileassert"
       ]
     },
     "demaconsulting.lintmark": {
-      "version": "0.1.0-beta.5",
+      "version": "0.1.0",
       "commands": [
         "lintmark"
       ],
       "rollForward": false
     },
     "demaconsulting.yamllint.tool": {
-      "version": "0.1.0-beta.4",
+      "version": "0.1.0",
       "commands": [
         "yamllint"
       ],
@@ -83,14 +83,14 @@
       ]
     },
     "demaconsulting.textlint.tool": {
-      "version": "0.1.0-beta.7",
+      "version": "0.1.0",
       "commands": [
         "textlint"
       ],
       "rollForward": false
     },
     "demaconsulting.canvasnet.tool": {
-      "version": "0.2.0-beta.16",
+      "version": "0.2.0",
       "commands": [
         "canvasnet"
       ],

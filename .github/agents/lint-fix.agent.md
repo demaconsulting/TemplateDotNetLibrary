@@ -33,7 +33,7 @@ submission, not during normal development.
 
 - **TextLint spelling errors** (`dotnet textlint`, configured by `.textlint.yaml`):
   decide the cause first, then apply the matching fix. The `overrides` and
-  `enabled` settings used below need TextLint 0.1.0-beta.4 or later.
+  `enabled` settings used below need TextLint 0.1.0 or later.
 
   1. **Typo**: Fix it in the source. Never add a misspelled word to `words`.
   2. **Genuine project or technical term used across the repository**: Add it
