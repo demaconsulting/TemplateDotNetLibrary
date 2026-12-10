@@ -8,6 +8,7 @@ input-files:
   - docs/verification/template-dot-net-library.md
   - docs/verification/template-dot-net-library/demo.md
   - docs/verification/ots.md
+  - docs/verification/ots/tools/apimark.md
   - docs/verification/ots/tools/buildmark.md
   - docs/verification/ots/tools/canvasnet.md
   - docs/verification/ots/tools/fileassert.md

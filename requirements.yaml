@@ -13,6 +13,7 @@ includes:
   - docs/reqstream/template-dot-net-library/platform-requirements.yaml
   - docs/reqstream/ots/tools/xunit.yaml
   - docs/reqstream/ots/tools/reqstream.yaml
+  - docs/reqstream/ots/tools/apimark.yaml
   - docs/reqstream/ots/tools/buildmark.yaml
   - docs/reqstream/ots/tools/versionmark.yaml
   - docs/reqstream/ots/tools/sarifmark.yaml

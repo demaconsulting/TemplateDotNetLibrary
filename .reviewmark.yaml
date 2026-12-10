@@ -67,6 +67,7 @@ reviews:
       - "docs/design/template-dot-net-library.md"                               # system design
       - "docs/verification/introduction.md"                                    # verification introduction
       - "docs/verification/template-dot-net-library.md"                        # system verification
+      - "src/DemaConsulting.TemplateDotNetLibrary/NamespaceDoc.cs"         # namespace documentation and example
       - "test/DemaConsulting.TemplateDotNetLibrary.Tests/TemplateDotNetLibraryTests.cs"  # integration tests
 
   # TemplateDotNetLibrary-Design Review (one per system)
@@ -114,6 +115,14 @@ reviews:
       - "docs/verification/template-dot-net-library/demo.md"               # unit verification
       - "src/DemaConsulting.TemplateDotNetLibrary/Demo.cs"                  # unit source
       - "test/DemaConsulting.TemplateDotNetLibrary.Tests/DemoTests.cs"      # unit tests
+
+  # OTS-ApiMark Review (one per OTS item)
+  - id: OTS-ApiMark
+    title: Review that ApiMark Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/apimark.yaml"                     # OTS requirements
+      - "docs/design/ots/tools/apimark.md"                          # OTS integration design
+      - "docs/verification/ots/tools/apimark.md"                    # OTS verification
 
   # OTS-BuildMark Review (one per OTS item)
   - id: OTS-BuildMark

@@ -44,10 +44,46 @@
     <SBOMPackageName>$(PackageId)</SBOMPackageName>
     <SBOMPackageVersion>$(Version)</SBOMPackageVersion>
     <SBOMPackageSupplier>Organization: $(Company)</SBOMPackageSupplier>
+
+    <!-- API Documentation Configuration -->
+    <!-- ApiMark turns this project's XML doc comments into gradually-disclosed Markdown API
+         reference (api.md index -> namespace -> type -> member) for coding agents and developers.
+         - Output defaults to $(MSBuildProjectDirectory)\api (git-ignored, regenerated on every build).
+         - Generation runs once per build for the first target framework only; the public surface is
+           identical across target frameworks.
+         - ApiMarkPackDocs ships the generated api/ tree inside the NuGet package.
+         - ApiMarkLibraryDescription is the landing text of api.md (before the namespace table): the
+           install line, target frameworks, a short example and where to start. Keep the example
+           compiling when the API changes.
+         - ApiMarkEnforceDocs fails the build on any public API member lacking an XML doc summary,
+           so the shipped reference cannot silently develop gaps. -->
+    <ApiMarkPackDocs>true</ApiMarkPackDocs>
+    <ApiMarkLibraryDescription>Template project for DEMA Consulting DotNet Libraries, demonstrating a small greeting API with a default and a custom prefix.
+
+Install: `dotnet add package DemaConsulting.TemplateDotNetLibrary` (targets .NET Standard 2.0, .NET 8, .NET 9, .NET 10 and .NET 11).
+
+```csharp
+using System;
+using TemplateDotNetLibrary;
+
+// Greet with the default "Hello" prefix
+var demo = new Demo();
+Console.WriteLine(demo.DemoMethod("World")); // Hello, World!
+
+// Greet with a custom prefix
+var custom = new Demo("Hi");
+Console.WriteLine(custom.DemoMethod("Alice")); // Hi, Alice!
+Console.WriteLine(custom.Prefix);              // Hi
+```
+
+Where to start: `Demo` (the greeting class: `DemoMethod` returns the greeting and `Prefix` reports the prefix an instance uses).</ApiMarkLibraryDescription>
+    <ApiMarkEnforceDocs>Public</ApiMarkEnforceDocs>
+    <ApiMarkEnforceDocsSeverity>Error</ApiMarkEnforceDocsSeverity>
   </PropertyGroup>
 
   <!-- Build Tool Dependencies -->
   <ItemGroup>
+    <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.6.2" PrivateAssets="All" />
     <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="All" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
