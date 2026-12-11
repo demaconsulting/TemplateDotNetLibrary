@@ -47,6 +47,13 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- Transitive Dependency Pins -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net481' Or '$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'">
+    <!-- Pinned for CVE-2026-128145 (GHSA-jhxf-6qff-p2jg): coverlet.MTP brings in a vulnerable System.Text.Json 10.0.12.
+         Remove once it depends on a patched version. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
+
   <!-- Code Analysis Dependencies -->
   <ItemGroup>
     <!-- Analyzer packages use child-element form to configure both PrivateAssets and IncludeAssets:
