@@ -11,12 +11,13 @@ package.
 
 ### Verification Approach
 
-ApiMark is verified through artifact content validation using FileAssert. After the NuGet package is built,
-FileAssert asserts that the `.nupkg` zip archive contains `api/api.md` (which names the
-`TemplateDotNetLibrary` namespace), `api/TemplateDotNetLibrary.md` (which links the `Demo` type page),
-`api/TemplateDotNetLibrary/Demo.md` (which declares the `Demo` class), and at least five documentation files
-under `api/**/*.md`. Passing this assertion proves ApiMark executed correctly and produced meaningful output
-that was bundled into the package. The test is named in the OTS requirements and tracked by ReqStream.
+ApiMark is verified through artifact content validation using FileAssert. After the NuGet package is built, FileAssert
+asserts that the `.nupkg` zip archive contains `api/api.md` (which names the `TemplateDotNetLibrary` namespace and
+carries the library description: the `dotnet add package` install line and the "Where to start" guidance),
+`api/TemplateDotNetLibrary.md` (which links the `Demo` type page), `api/TemplateDotNetLibrary/Demo.md` (which declares
+the `Demo` class), and at least five documentation files under `api/**/*.md`. Passing this assertion proves ApiMark
+executed correctly and produced meaningful output that was bundled into the package. The test is named in the OTS
+requirements and tracked by ReqStream.
 
 ### Test Environment
 
@@ -26,7 +27,8 @@ documentation file, and NuGet package. No network access or external services ar
 ### Acceptance Criteria
 
 - The FileAssert NuGet package assertion passes without error.
-- The `.nupkg` archive contains `api/api.md` (exactly one match) that mentions `TemplateDotNetLibrary`.
+- The `.nupkg` archive contains `api/api.md` (exactly one match) that mentions `TemplateDotNetLibrary`, the
+  `dotnet add package DemaConsulting.TemplateDotNetLibrary` install line, and the `Where to start:` guidance.
 - The `.nupkg` archive contains `api/TemplateDotNetLibrary.md` (exactly one match) that links the `Demo`
   type page `TemplateDotNetLibrary/Demo.md`.
 - The `.nupkg` archive contains `api/TemplateDotNetLibrary/Demo.md` (exactly one match) that declares
@@ -42,9 +44,9 @@ documentation file, and NuGet package. No network access or external services ar
 **Scenario**: The NuGet package is built in Release configuration and FileAssert inspects the
 resulting `.nupkg` archive for the generated API documentation.
 
-**Expected**: The archive contains exactly one `api/api.md` naming the `TemplateDotNetLibrary`
-namespace, exactly one `api/TemplateDotNetLibrary.md` linking the `Demo` type page, exactly one
-`api/TemplateDotNetLibrary/Demo.md` declaring the `Demo` class, and at least five `api/**/*.md` files.
+**Expected**: The archive contains exactly one `api/api.md` naming the `TemplateDotNetLibrary` namespace and carrying
+the install line and the "Where to start" guidance, exactly one `api/TemplateDotNetLibrary.md` linking the `Demo` type
+page, exactly one `api/TemplateDotNetLibrary/Demo.md` declaring the `Demo` class, and at least five `api/**/*.md` files.
 
 **Requirement coverage**: `Template-OTS-ApiMark`.
 

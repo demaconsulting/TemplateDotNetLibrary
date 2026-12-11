@@ -38,6 +38,8 @@ tests:
               max: 1
               text:
                 - contains: "TemplateDotNetLibrary"
+                - contains: "dotnet add package DemaConsulting.TemplateDotNetLibrary"
+                - contains: "Where to start:"
             - pattern: "api/TemplateDotNetLibrary.md"
               min: 1
               max: 1
