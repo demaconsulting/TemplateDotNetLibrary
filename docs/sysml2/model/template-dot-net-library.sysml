@@ -12,7 +12,6 @@ package TemplateDotNetLibrary {
         doc /* The Template DotNet Library system as a whole. */
 
         metadata info : SoftwareInfo {
-            sourceFiles = ("src/DemaConsulting.TemplateDotNetLibrary/NamespaceDoc.cs");
             testFiles = ("test/DemaConsulting.TemplateDotNetLibrary.Tests/TemplateDotNetLibraryTests.cs");
             designFiles = ("docs/design/template-dot-net-library.md");
             verificationFiles = ("docs/verification/template-dot-net-library.md");
