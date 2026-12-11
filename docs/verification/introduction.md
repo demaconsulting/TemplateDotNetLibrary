@@ -29,6 +29,7 @@ constituent software items, specifically:
 The following OTS items are also covered. All of them are OTS tools that build, test, and
 document the library but never ship with it (the library has no runtime OTS items):
 
+- **ApiMark** — Markdown API reference generation tool
 - **BuildMark** — build-notes documentation tool
 - **CanvasNet** — Pandoc-filter diagram rendering tool
 - **FileAssert** — document assertion tool

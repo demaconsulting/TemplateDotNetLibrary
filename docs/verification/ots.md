@@ -18,6 +18,7 @@ scenarios.
 
 | OTS Tool | Verification Approach |
 | --- | --- |
+| ApiMark | FileAssert assertion on the API reference packed into the NuGet package |
 | BuildMark | Self-validation CLI suite plus pipeline evidence via build-notes document |
 | CanvasNet | Self-validation CLI suite plus pipeline evidence via the Pandoc filter in every document |
 | FileAssert | Self-validation CLI suite plus transitive evidence from document assertions |

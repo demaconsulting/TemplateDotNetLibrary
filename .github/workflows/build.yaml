@@ -151,7 +151,7 @@ jobs:
           JOB_ID="build-${OS_SHORT}"
           dotnet versionmark --capture --job-id "${JOB_ID}" \
             --output "artifacts/versionmark-${JOB_ID}.json" -- \
-            dotnet git dotnet-sonarscanner versionmark fileassert
+            dotnet git dotnet-sonarscanner versionmark fileassert apimark-msbuild
           echo "✓ Tool versions captured"
 
       # === CAPTURE OTS SELF-VALIDATION RESULTS ===
@@ -235,6 +235,12 @@ jobs:
           --no-restore
           --configuration Release
           --property:PackageVersion="$VERSION"
+
+      - name: Assert Library Package with FileAssert
+        run: >
+          dotnet fileassert
+          --results artifacts/fileassert-package-${{ matrix.os }}.trx
+          package
 
       # === UPLOAD ARTIFACTS ===
       # This section uploads all generated artifacts for use by downstream jobs.

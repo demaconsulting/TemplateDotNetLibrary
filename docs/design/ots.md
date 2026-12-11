@@ -9,8 +9,8 @@ OTS items fall into two categories:
 
 - **Runtime OTS items** are linked into the library and ship with it. The Template DotNet Library
   has none: the `Demo` unit is implemented exclusively against the .NET Base Class Library, and its
-  package references (analyzers, SourceLink, SBOM generation, and Polyfill) are all private
-  build-time assets that do not flow to consumers.
+  package references (analyzers, SourceLink, SBOM generation, Polyfill, and ApiMark) are all
+  private build-time assets that do not flow to consumers.
 - **OTS tools** build, test, document, and check the library but never ship. Each one provides a
   stage of the documentation, requirements-traceability, testing, linting, and quality-reporting
   pipeline invoked by `build.ps1`, `lint.ps1`, `fix.ps1`, and the `.github/workflows/build.yaml` CI
@@ -22,6 +22,7 @@ OTS items fall into two categories:
 
 | OTS Tool | Purpose |
 | --- | --- |
+| ApiMark | Generates the Markdown API reference packed into the NuGet package |
 | BuildMark | Generates build-notes documentation from GitHub Actions metadata |
 | CanvasNet | Renders the diagrams and pictures of the documents through its Pandoc filter |
 | FileAssert | Validates generated documents (HTML/PDF) against acceptance criteria |

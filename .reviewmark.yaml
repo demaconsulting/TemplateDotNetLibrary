@@ -113,7 +113,16 @@ reviews:
       - "docs/design/template-dot-net-library/demo.md"                     # unit design
       - "docs/verification/template-dot-net-library/demo.md"               # unit verification
       - "src/DemaConsulting.TemplateDotNetLibrary/Demo.cs"                  # unit source
+      - "src/DemaConsulting.TemplateDotNetLibrary/NamespaceDoc.cs"          # namespace documentation (ApiMark)
       - "test/DemaConsulting.TemplateDotNetLibrary.Tests/DemoTests.cs"      # unit tests
+
+  # OTS-ApiMark Review (one per OTS item)
+  - id: OTS-ApiMark
+    title: Review that ApiMark Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/apimark.yaml"                     # OTS requirements
+      - "docs/design/ots/tools/apimark.md"                          # OTS integration design
+      - "docs/verification/ots/tools/apimark.md"                    # OTS verification
 
   # OTS-BuildMark Review (one per OTS item)
   - id: OTS-BuildMark
