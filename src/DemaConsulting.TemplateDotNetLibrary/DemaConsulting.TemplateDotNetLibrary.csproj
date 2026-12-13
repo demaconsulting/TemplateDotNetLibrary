@@ -44,7 +44,8 @@
          `dotnet pack`. The package id and version come from the nuspec and the supplier defaults to
          the authors, so no SBOM property is needed here.
          - SbomMarkConformance selects the conformance profile evaluated while packing; it matches the
-           NTIA 2021 profile that the build workflow checks with `sbommark check`. -->
+           NTIA 2021 profile that the build workflow gates on, which keeps the pack free of the noisier
+           default BSI TR-03183-2 findings (the workflow still reports that status, informationally). -->
     <SbomMarkConformance>ntia-2021</SbomMarkConformance>
 
     <!-- API Documentation Configuration -->

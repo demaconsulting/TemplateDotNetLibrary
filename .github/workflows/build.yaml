@@ -246,6 +246,15 @@ jobs:
             dotnet sbommark check "$nupkg" --profile ntia-2021
           done
 
+      - name: Report BSI TR-03183-2 Status of Library Package with SbomMark
+        shell: bash
+        # Informational: BSI TR-03183-2 status stays visible in the log but never fails the job.
+        continue-on-error: true
+        run: |
+          for nupkg in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
+            dotnet sbommark check "$nupkg" --profile bsi-tr-03183-2
+          done
+
       - name: Assert Library Package with FileAssert
         run: >
           dotnet fileassert
