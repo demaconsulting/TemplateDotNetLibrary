@@ -46,6 +46,8 @@ Template DotNet Library provides:
 ## Installation
 
 Targets .NET Standard 2.0 and .NET 8 or later; tested on .NET Framework 4.8.1 and .NET 8 or later.
+Consumers need no particular SDK; building and packing the library from source needs the .NET 10 SDK or later,
+because the SbomMark generator that embeds the SBOMs runs on .NET 10 or later.
 Install the library using the .NET CLI:
 
 ```bash
