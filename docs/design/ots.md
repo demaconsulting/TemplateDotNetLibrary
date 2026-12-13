@@ -9,7 +9,7 @@ OTS items fall into two categories:
 
 - **Runtime OTS items** are linked into the library and ship with it. The Template DotNet Library
   has none: the `Demo` unit is implemented exclusively against the .NET Base Class Library, and its
-  package references (analyzers, SourceLink, SBOM generation, Polyfill, and ApiMark) are all
+  package references (analyzers, SourceLink, SbomMark, Polyfill, and ApiMark) are all
   private build-time assets that do not flow to consumers.
 - **OTS tools** build, test, document, and check the library but never ship. Each one provides a
   stage of the documentation, requirements-traceability, testing, linting, and quality-reporting
@@ -31,6 +31,7 @@ OTS items fall into two categories:
 | ReqStream | Enforces requirements-to-test traceability |
 | ReviewMark | Enforces file review coverage and currency |
 | SarifMark | Converts CodeQL SARIF results into a markdown report |
+| SbomMark | Generates the CycloneDX and SPDX SBOMs embedded in the NuGet package, then verifies and checks them |
 | SonarMark | Generates a SonarCloud quality report |
 | SonarScanner | Submits the static analysis and coverage of the build to SonarCloud |
 | SysML2Tools | Validates the SysML2 architecture model and renders its views to SVG |

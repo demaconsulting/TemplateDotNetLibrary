@@ -188,6 +188,14 @@ reviews:
       - "docs/design/ots/tools/sarifmark.md"                        # OTS integration design
       - "docs/verification/ots/tools/sarifmark.md"                  # OTS verification
 
+  # OTS-SbomMark Review (one per OTS item)
+  - id: OTS-SbomMark
+    title: Review that SbomMark Provides Required Functionality
+    paths:
+      - "docs/reqstream/ots/tools/sbommark.yaml"                    # OTS requirements
+      - "docs/design/ots/tools/sbommark.md"                         # OTS integration design
+      - "docs/verification/ots/tools/sbommark.md"                   # OTS verification
+
   # OTS-SonarMark Review (one per OTS item)
   - id: OTS-SonarMark
     title: Review that SonarMark Provides Required Functionality

@@ -88,6 +88,19 @@ sections:
           - Template-OTS-CanvasNet-PandocFilter
           - Template-OTS-ApiMark
 
+      - id: Quality-SupplyChainTransparency
+        title: >-
+          The repository shall rely on SbomMark to embed a software bill of materials in its package.
+        tags: [quality]
+        justification: |
+          The software bill of materials embedded in the NuGet package depends on SbomMark's
+          generation during pack and on its verification and conformance checks in the build
+          workflow. This grouping requirement links that OTS requirement to the quality root so
+          it participates in orphan detection without being falsely reported as disconnected from
+          library functionality.
+        children:
+          - Template-OTS-SbomMark
+
       - id: Quality-RequirementsTraceability
         title: >-
           The repository shall rely on ReqStream and FileAssert to validate

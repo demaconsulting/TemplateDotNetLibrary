@@ -20,6 +20,7 @@ input-files:
   - docs/design/ots/tools/reqstream.md
   - docs/design/ots/tools/reviewmark.md
   - docs/design/ots/tools/sarifmark.md
+  - docs/design/ots/tools/sbommark.md
   - docs/design/ots/tools/sonarmark.md
   - docs/design/ots/tools/sonarscanner.md
   - docs/design/ots/tools/sysml2tools.md

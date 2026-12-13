@@ -151,7 +151,7 @@ jobs:
           JOB_ID="build-${OS_SHORT}"
           dotnet versionmark --capture --job-id "${JOB_ID}" \
             --output "artifacts/versionmark-${JOB_ID}.json" -- \
-            dotnet git dotnet-sonarscanner versionmark fileassert apimark-msbuild
+            dotnet git dotnet-sonarscanner versionmark fileassert sbommark apimark-msbuild
           echo "✓ Tool versions captured"
 
       # === CAPTURE OTS SELF-VALIDATION RESULTS ===
@@ -235,6 +235,25 @@ jobs:
           --no-restore
           --configuration Release
           --property:PackageVersion="$VERSION"
+
+      - name: Verify and Check Library Package with SbomMark
+        shell: bash
+        run: |
+          # The SBOMs embedded by `dotnet pack` must still describe the package files (verify)
+          # and satisfy the NTIA 2021 minimum elements (check); either failing fails the build.
+          for nupkg in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
+            dotnet sbommark verify "$nupkg"
+            dotnet sbommark check "$nupkg" --profile ntia-2021
+          done
+
+      - name: Report BSI TR-03183-2 Status of Library Package with SbomMark
+        shell: bash
+        # Informational: BSI TR-03183-2 status stays visible in the log but never fails the job.
+        continue-on-error: true
+        run: |
+          for nupkg in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
+            dotnet sbommark check "$nupkg" --profile bsi-tr-03183-2
+          done
 
       - name: Assert Library Package with FileAssert
         run: >
@@ -325,7 +344,9 @@ jobs:
         with:
           category: "/language:csharp"
           output: artifacts
-          upload: false
+          # Upload to GitHub code scanning in addition to the SARIF artifact. Dependabot runs only get a
+          # read-only token (the upload would fail with HTTP 403), so skip the upload for them.
+          upload: ${{ github.actor == 'dependabot[bot]' && 'never' || 'always' }}
 
       # === UPLOAD ARTIFACTS ===
       # This section uploads all generated artifacts for use by downstream jobs.

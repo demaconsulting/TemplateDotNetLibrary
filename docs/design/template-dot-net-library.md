@@ -39,7 +39,7 @@ The system exposes the following public API to external consumers:
 
 The Template DotNet Library has no runtime OTS items and no Shared Packages: it is implemented
 exclusively against the .NET Base Class Library, and its package references (analyzers, SourceLink,
-SBOM generation, Polyfill, and ApiMark) are private build-time assets that do not flow to consumers.
+SbomMark, Polyfill, and ApiMark) are private build-time assets that do not flow to consumers.
 ApiMark generates the Markdown API reference shipped in the package's `api/` folder from the XML
 documentation comments; the namespace page comes from the internal `NamespaceDoc` class in
 `NamespaceDoc.cs`. The OTS

@@ -17,6 +17,7 @@ includes:
   - docs/reqstream/ots/tools/buildmark.yaml
   - docs/reqstream/ots/tools/versionmark.yaml
   - docs/reqstream/ots/tools/sarifmark.yaml
+  - docs/reqstream/ots/tools/sbommark.yaml
   - docs/reqstream/ots/tools/sonarmark.yaml
   - docs/reqstream/ots/tools/sysml2tools.yaml
   - docs/reqstream/ots/tools/reviewmark.yaml
