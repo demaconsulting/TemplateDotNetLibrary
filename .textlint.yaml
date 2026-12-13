@@ -45,6 +45,7 @@ files:
 
 # Project-specific technical terms and tool names
 words:
+  - cyclonedx
   - DEMA
   - demaconsulting
   - distinguishability
@@ -53,6 +54,7 @@ words:
   - nestings
   - netstandard
   - SARIF
+  - sbommark
   - Sensmetry
   - Setext
   - shopt

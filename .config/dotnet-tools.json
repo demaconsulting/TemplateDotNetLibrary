@@ -20,6 +20,12 @@
         "weasyprint"
       ]
     },
+    "demaconsulting.sbommark.tool": {
+      "version": "0.1.0-beta.1",
+      "commands": [
+        "sbommark"
+      ]
+    },
     "demaconsulting.sarifmark": {
       "version": "2.0.0",
       "commands": [

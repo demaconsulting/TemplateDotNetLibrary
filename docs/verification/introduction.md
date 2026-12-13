@@ -38,6 +38,7 @@ document the library but never ship with it (the library has no runtime OTS item
 - **ReqStream** — requirements traceability tool
 - **ReviewMark** — file review enforcement tool
 - **SarifMark** — SARIF report conversion tool
+- **SbomMark** — SBOM generation, verification, and conformance-check tool
 - **SonarMark** — SonarCloud quality report tool
 - **SonarScanner** — SonarCloud analysis submission tool
 - **SysML2Tools** — architecture model lint and diagram rendering tool

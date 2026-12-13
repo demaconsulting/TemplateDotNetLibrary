@@ -53,6 +53,33 @@ tests:
             - pattern: "api/**/*.md"
               min: 5
 
+  # --- SBOM GENERATION ---
+  # SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package during `dotnet pack`. This
+  # test provides OTS evidence for SbomMark (docs/reqstream/ots/tools/sbommark.yaml) and runs with
+  # the package assertions in the build job, right after `dotnet sbommark verify` and
+  # `dotnet sbommark check` have passed on the package.
+
+  - name: SbomMark_NuGetPackageContainsSbom
+    description: "The DemaConsulting.TemplateDotNetLibrary package contains the SBOMs embedded by SbomMark"
+    tags: [package]
+    files:
+      - pattern: "src/DemaConsulting.TemplateDotNetLibrary/bin/Release/DemaConsulting.TemplateDotNetLibrary.*.nupkg"
+        count: 1
+        zip:
+          files:
+            - pattern: "_manifest/cyclonedx_1.6/manifest.cdx.json"
+              min: 1
+              max: 1
+              text:
+                - contains: "CycloneDX"
+                - contains: "pkg:nuget/DemaConsulting.TemplateDotNetLibrary@"
+            - pattern: "_manifest/spdx_2.3/manifest.spdx.json"
+              min: 1
+              max: 1
+              text:
+                - contains: "SPDX-2.3"
+                - contains: "DemaConsulting.TemplateDotNetLibrary"
+
   # --- BUILD NOTES ---
 
   - name: Pandoc_BuildNotesHtml

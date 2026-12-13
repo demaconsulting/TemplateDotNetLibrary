@@ -151,7 +151,7 @@ jobs:
           JOB_ID="build-${OS_SHORT}"
           dotnet versionmark --capture --job-id "${JOB_ID}" \
             --output "artifacts/versionmark-${JOB_ID}.json" -- \
-            dotnet git dotnet-sonarscanner versionmark fileassert apimark-msbuild
+            dotnet git dotnet-sonarscanner versionmark fileassert sbommark apimark-msbuild
           echo "✓ Tool versions captured"
 
       # === CAPTURE OTS SELF-VALIDATION RESULTS ===
@@ -235,6 +235,16 @@ jobs:
           --no-restore
           --configuration Release
           --property:PackageVersion="$VERSION"
+
+      - name: Verify and Check Library Package with SbomMark
+        shell: bash
+        run: |
+          # The SBOMs embedded by `dotnet pack` must still describe the package files (verify)
+          # and satisfy the NTIA 2021 minimum elements (check); either failing fails the build.
+          for nupkg in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
+            dotnet sbommark verify "$nupkg"
+            dotnet sbommark check "$nupkg" --profile ntia-2021
+          done
 
       - name: Assert Library Package with FileAssert
         run: >
