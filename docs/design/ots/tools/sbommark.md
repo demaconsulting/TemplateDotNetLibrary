@@ -28,7 +28,10 @@ SbomMark is integrated through the `DemaConsulting.SbomMark.MSBuild` NuGet packa
 package. It runs during `dotnet pack` after the package is assembled and embeds the SBOMs in it; the package
 id, version, and supplier come from the nuspec, so the project sets no SBOM property other than the conformance
 profile. Because the project builds with `TreatWarningsAsErrors`, a generation or packaging warning fails the
-pack, and a failed pack deletes its package so that no package without SBOMs can be published.
+pack, and a failed pack deletes its package so that no package without SBOMs can be published. The third-party
+packages that the project ships carry reviewed concluded licenses (`SbomMarkConclude` items, which only cover
+Polyfill in the template); a project created from the template adds one item for each package it adds. A stale
+review (`SBM3046`, `SBM3049`) is a warning that does not fail the pack.
 
 The same version is pinned as the `sbommark` command in the local tool manifest
 (`demaconsulting.sbommark.tool`). The `.github/workflows/build.yaml` workflow runs `dotnet sbommark verify`
