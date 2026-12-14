@@ -48,6 +48,8 @@
            default BSI TR-03183-2 findings (the workflow still reports that status, informationally). -->
     <SbomMarkConformance>ntia-2021</SbomMarkConformance>
 
+    <!-- A stale license review (SBM3046, SBM3049) is a visible warning, not a failed build or dependency bump. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
     <!-- API Documentation Configuration -->
     <!-- ApiMark turns this project's XML doc comments into gradually-disclosed Markdown API
          reference (api.md index -> namespace -> type -> member) for coding agents and developers.
@@ -87,9 +89,24 @@ Where to start: `Demo` (the greeting class: `DemoMethod` returns the greeting an
   <!-- Build Tool Dependencies -->
   <ItemGroup>
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.6.2" PrivateAssets="All" />
-    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.0-beta.1" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.0-beta.4" PrivateAssets="All" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- Reviewed license conclusions (license register 2026-12-13) -->
+  <!-- A package that ships in the SBOM needs a concluded license (BSI TR-03183-2); SbomMark never invents one, so
+       state the result of your own review of each third-party package that your project ships with an
+       SbomMarkConclude item. Version is the reviewed major range ([M.0.0, M+1.0.0); for 0.x packages the minor
+       range), and Declared is the license that the package declared at review: the item is applied only while the
+       package still declares it. Pattern for a package that you add, for example YamlDotNet:
+         <SbomMarkConclude Include="YamlDotNet" Version="[18.0.0, 19.0.0)" Declared="MIT"
+                           License="MIT" Reason="nuspec MIT expression and LICENSE file (MIT text) reviewed 2026-12-13" />
+       Polyfill is the only third-party package that this template ships (it is source only, compiled into the
+       assembly). Remove it if you remove the package. -->
+  <ItemGroup Label="Reviewed license conclusions (license register 2026-12-13)">
+    <SbomMarkConclude Include="Polyfill" Version="[11.0.0, 12.0.0)" Declared="MIT"
+                      License="MIT" Reason="nuspec MIT expression; upstream license.txt at 11.4.5 (MIT text); source-only reviewed 2026-12-13" />
   </ItemGroup>
 
   <!-- Implicit Usings -->
