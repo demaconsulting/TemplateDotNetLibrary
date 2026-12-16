@@ -45,6 +45,7 @@ files:
 
 # Project-specific technical terms and tool names
 words:
+  - Cropp
   - cyclonedx
   - DEMA
   - demaconsulting
@@ -53,6 +54,7 @@ words:
   - ncipollo
   - nestings
   - netstandard
+  - nullglob
   - SARIF
   - sbommark
   - Sensmetry
