@@ -16,6 +16,8 @@ This build notes report covers:
 - Version information and commit details
 - Changes and new features implemented
 - Bugs fixed in this release
+- The software bill of materials (SBOM) of the package: the components it ships, grouped by license. The embedded
+  CycloneDX and SPDX SBOMs conform to the NTIA 2021 minimum elements
 
 ## Generation Source
 

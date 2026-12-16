@@ -42,11 +42,16 @@
     <!-- SBOM Configuration -->
     <!-- SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM under _manifest/ in the package during
          `dotnet pack`. The package id and version come from the nuspec and the supplier defaults to
-         the authors, so no SBOM property is needed here.
+         the authors, so no SBOM identity property is needed here.
          - SbomMarkConformance selects the conformance profile evaluated while packing; it matches the
            NTIA 2021 profile that the build workflow gates on, which keeps the pack free of the noisier
-           default BSI TR-03183-2 findings (the workflow still reports that status, informationally). -->
+           default BSI TR-03183-2 findings (the workflow still reports that status, informationally).
+         - SbomMarkDecorationFile names the file that credits the author of the source-only Polyfill package,
+           whose nuspec names only the package as its author. Downstream projects: add an override to that
+           file for each shipped package that needs one, and remove the Polyfill override if you remove the
+           Polyfill package. -->
     <SbomMarkConformance>ntia-2021</SbomMarkConformance>
+    <SbomMarkDecorationFile>sbom-decoration.yaml</SbomMarkDecorationFile>
 
     <!-- A stale license review (SBM3046, SBM3049) is a visible warning, not a failed build or dependency bump. -->
     <WarningsNotAsErrors>$(WarningsNotAsErrors);SBM3046;SBM3049</WarningsNotAsErrors>
@@ -89,7 +94,7 @@ Where to start: `Demo` (the greeting class: `DemoMethod` returns the greeting an
   <!-- Build Tool Dependencies -->
   <ItemGroup>
     <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.6.2" PrivateAssets="All" />
-    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.0-beta.4" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.3" PrivateAssets="All" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
   </ItemGroup>
