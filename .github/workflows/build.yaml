@@ -431,6 +431,13 @@ jobs:
           --validate
           --results artifacts/canvasnet-self-validation.trx
 
+      # The README banner is drawn from docs/images/hero.svg by docs/images/render-hero.ps1. -Check draws it again
+      # and fails the build when the committed docs/images/hero.png differs, which is the pipeline evidence for the
+      # CanvasNet render and compare features that the script uses.
+      - name: Check the README banner is current with CanvasNet
+        shell: bash
+        run: pwsh docs/images/render-hero.ps1 -Check
+
       # === COMPILE BUILD NOTES ===
       # This section generates the Build Notes document. BuildMark and VersionMark self-validations
       # run here to co-locate their evidence with the document that depends on their output.

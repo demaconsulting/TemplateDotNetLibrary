@@ -19,4 +19,6 @@ not a part of the document pipeline.
 CanvasNet is invoked as a `dotnet tool`. `docs/images/render-hero.ps1` runs `dotnet canvasnet render`
 to draw the banner, and `dotnet canvasnet compare` to check that the committed banner is current. The
 build-docs job runs the self-validation before the first document is compiled and stores
-`artifacts/canvasnet-self-validation.trx` as OTS evidence.
+`artifacts/canvasnet-self-validation.trx` as OTS evidence. It then runs
+`pwsh docs/images/render-hero.ps1 -Check`, which draws the banner again and fails the build when the committed
+`hero.png` differs.

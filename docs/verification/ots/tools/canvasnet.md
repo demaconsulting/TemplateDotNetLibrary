@@ -14,7 +14,10 @@ that the committed banner is current.
 CanvasNet is verified by its self-validation. The CI build-docs job runs
 `dotnet canvasnet --validate --results artifacts/canvasnet-self-validation.trx` before the first
 document is compiled, which exercises the built-in test suite and records the results for
-ReqStream.
+ReqStream. The job then runs `pwsh docs/images/render-hero.ps1 -Check`, which uses the render and compare
+features on the real banner: it draws `docs/images/hero.svg` again and compares it with the committed
+`hero.png`, failing the build when they differ. A passing job is evidence that both features work against
+the repository's own drawing.
 
 ### Test Scenarios
 
