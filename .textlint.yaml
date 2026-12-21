@@ -55,6 +55,8 @@ words:
   - nestings
   - netstandard
   - nullglob
+  - pdfa
+  - printmark
   - SARIF
   - sbommark
   - Sensmetry
