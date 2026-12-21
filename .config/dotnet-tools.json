@@ -3,7 +3,7 @@
   "isRoot": true,
   "tools": {
     "dotnet-sonarscanner": {
-      "version": "12.1.0",
+      "version": "12.2.0",
       "commands": [
         "dotnet-sonarscanner"
       ]
@@ -15,7 +15,7 @@
       ]
     },
     "demaconsulting.sbommark.tool": {
-      "version": "0.1.3",
+      "version": "0.2.0",
       "commands": [
         "sbommark"
       ]
@@ -27,50 +27,50 @@
       ]
     },
     "demaconsulting.sonarmark": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "commands": [
         "sonarmark"
       ]
     },
     "demaconsulting.reqstream": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "commands": [
         "reqstream"
       ]
     },
     "demaconsulting.buildmark": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "commands": [
         "buildmark"
       ]
     },
     "demaconsulting.versionmark": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "commands": [
         "versionmark"
       ]
     },
     "demaconsulting.reviewmark": {
-      "version": "2.0.0",
+      "version": "2.0.1",
       "commands": [
         "reviewmark"
       ]
     },
     "demaconsulting.fileassert": {
-      "version": "0.6.0",
+      "version": "0.7.0",
       "commands": [
         "fileassert"
       ]
     },
     "demaconsulting.lintmark": {
-      "version": "0.1.1",
+      "version": "0.1.2",
       "commands": [
         "lintmark"
       ],
       "rollForward": false
     },
     "demaconsulting.yamllint.tool": {
-      "version": "0.1.0",
+      "version": "0.1.2",
       "commands": [
         "yamllint"
       ],
@@ -83,7 +83,7 @@
       ]
     },
     "demaconsulting.textlint.tool": {
-      "version": "0.1.0",
+      "version": "0.1.1",
       "commands": [
         "textlint"
       ],
