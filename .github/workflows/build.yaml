@@ -574,14 +574,6 @@ jobs:
           --heading "Template DotNet Library CodeQL Analysis"
           --depth 1
 
-      # CodeQL writes embedded links into result messages as '[text](n)', where n is the id of a related location of the
-      # result (SARIF 2.1.0 section 3.10.3). SarifMark copies the message verbatim, so the report holds a Markdown link
-      # to the target '1', which PrintMark --strict rejects (PM0006). Keep the text and drop the numeric target until
-      # SarifMark resolves the embedded links itself (demaconsulting/SarifMark#194).
-      - name: Resolve CodeQL embedded links in the report
-        shell: bash
-        run: sed -E -i 's/\[([^]]*)\]\(([0-9]+)\)/\1/g' docs/code_quality/generated/codeql-quality.md
-
       - name: Display CodeQL Quality Report
         shell: bash
         run: |
