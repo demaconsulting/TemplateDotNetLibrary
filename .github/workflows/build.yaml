@@ -519,6 +519,7 @@ jobs:
           --project docs/build_notes/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Build Notes.pdf"
 
       - name: Assert Build Notes Documents with FileAssert
@@ -601,6 +602,7 @@ jobs:
           --project docs/code_quality/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Code Quality.pdf"
 
       - name: Assert Code Quality Documents with FileAssert
@@ -657,6 +659,7 @@ jobs:
           --project docs/code_review_plan/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Review Plan.pdf"
 
       - name: Generate Review Report PDF with PrintMark
@@ -668,6 +671,7 @@ jobs:
           --project docs/code_review_report/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Review Report.pdf"
 
       - name: Assert Code Review Documents with FileAssert
@@ -709,6 +713,7 @@ jobs:
           --project docs/design/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Software Design.pdf"
 
       - name: Assert Design Documents with FileAssert
@@ -735,6 +740,7 @@ jobs:
           --project docs/verification/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Verification Design.pdf"
 
       - name: Assert Verification Documents with FileAssert
@@ -761,6 +767,7 @@ jobs:
           --project docs/user_guide/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary User Guide.pdf"
 
       - name: Assert User Guide Documents with FileAssert
@@ -820,6 +827,7 @@ jobs:
           --project docs/requirements_doc/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Requirements.pdf"
 
       - name: Generate Trace Matrix PDF with PrintMark
@@ -831,6 +839,7 @@ jobs:
           --project docs/requirements_report/printmark.yaml
           --meta version="$VERSION"
           --meta date="$(date +'%Y-%m-%d')"
+          --strict
           --output "docs/generated/TemplateDotNetLibrary Trace Matrix.pdf"
 
       - name: Assert Requirements Documents with FileAssert
