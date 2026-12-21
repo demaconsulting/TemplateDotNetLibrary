@@ -24,10 +24,10 @@ OTS items fall into two categories:
 | --- | --- |
 | ApiMark | Generates the Markdown API reference packed into the NuGet package |
 | BuildMark | Generates build-notes documentation from GitHub Actions metadata |
-| CanvasNet | Renders the diagrams and pictures of the documents through its Pandoc filter |
-| FileAssert | Validates generated documents (HTML/PDF) against acceptance criteria |
+| CanvasNet | Renders the SVG drawings of the repository, such as the README banner, to PNG images and compares images |
+| FileAssert | Validates generated PDF documents against acceptance criteria |
 | LintMark | Lints and auto-fixes Markdown files |
-| Pandoc | Converts Markdown documentation to HTML |
+| PrintMark | Compiles Markdown documentation directly to PDF |
 | ReqStream | Enforces requirements-to-test traceability |
 | ReviewMark | Enforces file review coverage and currency |
 | SarifMark | Converts CodeQL SARIF results into a markdown report |
@@ -37,7 +37,6 @@ OTS items fall into two categories:
 | SysML2Tools | Validates the SysML2 architecture model and renders its views to SVG |
 | TextLint | Spell-checks documentation, configuration, and source files |
 | VersionMark | Captures and publishes tool-version information |
-| WeasyPrint | Converts HTML documentation to PDF |
 | xUnit | Discovers and executes unit and integration tests |
 | YamlLint | Lints and auto-fixes YAML files |
 
