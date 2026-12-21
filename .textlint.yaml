@@ -45,11 +45,13 @@ files:
 
 # Project-specific technical terms and tool names
 words:
+  - Allman
   - Cropp
   - cyclonedx
   - DEMA
   - demaconsulting
   - distinguishability
+  - gmock
   - lintmark
   - ncipollo
   - nestings
@@ -69,6 +71,9 @@ words:
   - thirdparty
   - unidirectionality
   - venv
+  - Visio
+  - Werror
+  - Wextra
   - yamlfix
 
 # Exclude common build artifacts, dependencies, and vendored third-party code
