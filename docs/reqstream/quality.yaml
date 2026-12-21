@@ -72,20 +72,19 @@ sections:
 
       - id: Quality-DocumentationGeneration
         title: >-
-          The repository shall rely on Pandoc, WeasyPrint, and CanvasNet to generate HTML and PDF
-          documentation, and on ApiMark to generate the API reference shipped in its package.
+          The repository shall rely on PrintMark and CanvasNet to generate PDF documentation and
+          drawings, and on ApiMark to generate the API reference shipped in its package.
         tags: [quality]
         justification: |
-          Documentation generation depends on Pandoc's format conversion,
-          WeasyPrint's PDF rendering, and CanvasNet's Pandoc-filter diagram rendering, and the
+          Documentation generation depends on PrintMark's compilation of Markdown to PDF and
+          CanvasNet's rendering of the repository drawings, and the
           packaged API reference depends on ApiMark's Markdown generation.
           This grouping requirement links those OTS requirements to the quality root
           so they participate in orphan detection without being falsely reported as
           disconnected from library functionality.
         children:
-          - Template-OTS-Pandoc
-          - Template-OTS-WeasyPrint
-          - Template-OTS-CanvasNet-PandocFilter
+          - Template-OTS-PrintMark
+          - Template-OTS-CanvasNet
           - Template-OTS-ApiMark
 
       - id: Quality-SupplyChainTransparency

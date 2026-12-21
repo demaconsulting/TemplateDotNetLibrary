@@ -55,7 +55,8 @@ submission, not during normal development.
   or code span, a heading, or a table row. Fix these by shortening the content, using reference-style links, or
   restructuring the table. **Pipe-tables that cannot be wrapped without breaking structure** are a special case -
   convert them to a bullet list if the data reads naturally that way, or rewrite as a
-  [grid table](https://pandoc.org/MANUAL.html#tables) if a tabular layout is essential. Do not get stuck trying to
+  [grid table](https://github.com/demaconsulting/PrintMark) (see `printmark help markdown tables`) if a tabular layout
+  is essential. Do not get stuck trying to
   squeeze a wide pipe-table into 120 characters.
 
 - **LintMark other rules** (`dotnet lintmark`): Formatting rules are fixed by `pwsh ./fix.ps1 -Check lintmark`. The

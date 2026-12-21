@@ -8,16 +8,10 @@
         "dotnet-sonarscanner"
       ]
     },
-    "demaconsulting.pandoctool": {
-      "version": "3.14.0",
+    "demaconsulting.printmark.tool": {
+      "version": "0.1.0",
       "commands": [
-        "pandoc"
-      ]
-    },
-    "demaconsulting.weasyprinttool": {
-      "version": "70.0.0",
-      "commands": [
-        "weasyprint"
+        "printmark"
       ]
     },
     "demaconsulting.sbommark.tool": {
@@ -96,7 +90,7 @@
       "rollForward": false
     },
     "demaconsulting.canvasnet.tool": {
-      "version": "0.2.2",
+      "version": "0.3.0",
       "commands": [
         "canvasnet"
       ],

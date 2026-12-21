@@ -118,7 +118,7 @@ Rules:
 - An **upward or sideways** reference (a unit using another unit, a subsystem, or the system)
   uses a `private import` of the specific item's package, **never** of a facade. A facade
   re-exports the item that imports it, so importing it back forms an import cycle. Cycles are
-  legal (KerML §8.2.3.5.1) and SysML2Tools 0.3.0 and later no longer warns about
+  legal (KerML §8.2.3.5.1) and SysML2Tools 0.3.0-beta.5 and later no longer warns about
   them, but the OMG Pilot can no longer load the files one at a time because every file in the
   cycle needs another one loaded first. A reference to a facade's own part def (the system or a subsystem)
   from below therefore uses the qualified name, with no import.
@@ -147,13 +147,13 @@ To migrate:
    declared once.
 2. Generate each file's `private import` lines from
    `sysml2tools query dependencies --element {QualifiedName}`, run with a tool version that
-   still loads the old model (0.3.0), so the dependencies reflect the original model.
+   still loads the old model (0.3.0-beta.3), so the dependencies reflect the original model.
 3. Make the system and subsystem files facades: turn the imports of their direct children
    (owned subsystems, sub-subsystems, and units) into `public import`, and keep `private
    import` only for references to items they do not own, so no package is imported twice.
 4. Existing `{SystemName}::X` references keep working through the facades; update only
    references that named a package that no longer exists.
-5. Run `sysml2tools lint --strict-unresolved` with the pinned tool version.
+5. Run `sysml2tools lint --strict-unresolved` with the current tool version.
 
 ## Model Content
 
@@ -379,10 +379,10 @@ also embed that subsystem's focused dependency view(s) alongside the query outpu
   step in the CI design-document job — `lint.ps1` gates every later job (including document
   generation) transitively, so linting the model there is both earlier and non-duplicated.
   Run `dotnet sysml2tools lint --strict-unresolved 'docs/sysml2/**/*.sysml'`.
-- The CI design-document job renders the views (see the render command above) before running Pandoc, so generated SVGs
-  exist before HTML generation.
-- Add `sysml2tools` to `.config/dotnet-tools.json` (`demaconsulting.sysml2tools.tool`, minimum
-  version 0.3.0) and to `.versionmark.yaml`'s captured tool list.
+- The CI design-document job renders the views (see the render command above) before running PrintMark, so generated
+  SVGs exist before the PDF is compiled.
+- `sysml2tools` is pinned in `.config/dotnet-tools.json` (`demaconsulting.sysml2tools.tool`, minimum
+  version 0.3.0-beta.7) and listed in `.versionmark.yaml`'s captured tool list.
 
 ## Fallback
 
@@ -425,5 +425,4 @@ sync.
   suppliers (stated in its `doc`), and renders without PNG downscaling warnings
 - [ ] `sysml2tools lint` passes on all `.sysml` files
 - [ ] Rendered diagrams are embedded in every design doc per the Diagram Embedding rule
-- [ ] `sysml2tools` is present in `lint.ps1`, `.config/dotnet-tools.json`, and
-  `.versionmark.yaml`
+- [ ] `sysml2tools` is set up per Build and Lint Integration

@@ -210,10 +210,10 @@
        cards), the project itself (the engine pill), and what comes out (output cards).
        - TOOL repositories show the command-line flow: the files and services the tool reads, the tool, and the
          reports or artifacts it writes (BuildMark: version tags, pull requests, issues, work items -> buildmark
-         -> Markdown notes, release notes, CI pipeline artifact, and a PDF made from them by Pandoc).
+         -> Markdown notes, release notes, CI pipeline artifact, and a PDF made from them by PrintMark).
        - OUTPUT CARDS show what the project itself produces. Anything made downstream by another tool from that
-         output (for example a PDF made by Pandoc from the tool's Markdown) must say so in its label (for example
-         "PDF via Pandoc"); never present it as the project's own output.
+         output (for example a PDF made by PrintMark from the tool's Markdown) must say so in its label (for example
+         "PDF via PrintMark"); never present it as the project's own output.
        - LIBRARY repositories show what the API consumes and produces instead: the inputs are the data or files
          the API reads, the engine is the main type or namespace with the secondary label ".NET library", and
          the outputs are the results a caller gets back.
