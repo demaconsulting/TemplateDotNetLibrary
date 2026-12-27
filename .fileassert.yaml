@@ -1,11 +1,18 @@
 ---
 # FileAssert document validation tests for TemplateDotNetLibrary.
 # Tests are tagged by document group to allow per-group execution during the build pipeline.
-# Tags: package, sonarscanner, build-notes, code-quality, code-review, design, verification, user-guide, requirements.
+# Tags: package, sbommark, sonarscanner, build-notes, code-quality, code-review, design, verification, user-guide,
+# requirements.
+#
+# NOTE: the sbommark tests run in the build job after 'dotnet pack' and provide the OTS evidence
+# that SbomMark embedded the CycloneDX and SPDX SBOMs in the package and extracted them (the SbomMark
+# self-validation covers the rest of its functionality).
 #
 # NOTE: build-notes through user-guide tests provide OTS evidence for PrintMark
-# and run before ReqStream. The requirements tests run after ReqStream and validate the
-# final outputs, but do not contribute to OTS requirements evidence.
+# and run before ReqStream. The requirements tests (Requirements and Trace Matrix) run in the
+# two-pass requirements section of the build-docs job: their first run, after ReqStream pass 1,
+# also provides OTS evidence for PrintMark that the final ReqStream --enforce consumes, and a second
+# run validates the final documents.
 
 tests:
 
@@ -53,32 +60,58 @@ tests:
             - pattern: "api/**/*.md"
               min: 5
 
-  # --- SBOM GENERATION ---
-  # SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package during `dotnet pack`. This
-  # test provides OTS evidence for SbomMark (docs/reqstream/ots/tools/sbommark.yaml) and runs with
-  # the package assertions in the build job, right after `dotnet sbommark verify` and
-  # `dotnet sbommark check` have passed on the package.
+  # --- SBOM EMBEDDED IN THE PACKAGE ---
+  # SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package during `dotnet pack`, and
+  # `sbommark extract` writes them next to the package as standalone files. These tests provide OTS
+  # evidence for SbomMark (docs/reqstream/ots/tools/sbommark.yaml) and run in the build job after
+  # `dotnet sbommark verify`, `dotnet sbommark check` and `dotnet sbommark extract` have passed.
 
-  - name: SbomMark_NuGetPackageContainsSbom
-    description: "The DemaConsulting.TemplateDotNetLibrary package contains the SBOMs embedded by SbomMark"
-    tags: [package]
+  - name: SbomMark_PackageSboms
+    description: "SbomMark embedded a CycloneDX 1.6 and an SPDX 2.3 SBOM in the library package"
+    tags: [sbommark]
     files:
       - pattern: "src/DemaConsulting.TemplateDotNetLibrary/bin/Release/DemaConsulting.TemplateDotNetLibrary.*.nupkg"
         count: 1
         zip:
           files:
             - pattern: "_manifest/cyclonedx_1.6/manifest.cdx.json"
-              min: 1
-              max: 1
+              count: 1
               text:
                 - contains: "CycloneDX"
-                - contains: "pkg:nuget/DemaConsulting.TemplateDotNetLibrary@"
             - pattern: "_manifest/spdx_2.3/manifest.spdx.json"
-              min: 1
-              max: 1
+              count: 1
               text:
                 - contains: "SPDX-2.3"
-                - contains: "DemaConsulting.TemplateDotNetLibrary"
+
+  - name: SbomMark_ExtractedSboms
+    description: "SbomMark extracted one standalone CycloneDX and one SPDX SBOM named after the library package"
+    tags: [sbommark]
+    files:
+      - pattern: "src/DemaConsulting.TemplateDotNetLibrary/bin/Release/DemaConsulting.TemplateDotNetLibrary.*.cdx.json"
+        count: 1
+        text:
+          - contains: "CycloneDX"
+          - contains: "pkg:nuget/demaconsulting.templatedotnetlibrary@"
+      - pattern: "src/DemaConsulting.TemplateDotNetLibrary/bin/Release/DemaConsulting.TemplateDotNetLibrary.*.spdx.json"
+        count: 1
+        text:
+          - contains: "SPDX-2.3"
+          - contains: "DemaConsulting.TemplateDotNetLibrary"
+
+  # --- SBOM DEPENDENCY REPORT ---
+  # The Build Notes include the SbomMark dependency report of the released package, with its build-time components.
+
+  - name: SbomMark_ReportBuildDependencies
+    description: "The SbomMark dependency report lists the shipped and the build-time components of the package"
+    tags: [build-notes]
+    files:
+      - pattern: "docs/build_notes/generated/sbom.md"
+        count: 1
+        text:
+          - contains: "Dependency Report"
+          - contains: "Shipped Components"
+          - contains: "Build-Time and Development Dependencies"
+          - contains: "Microsoft.SourceLink.GitHub"
 
   # --- BUILD NOTES ---
 
@@ -100,8 +133,9 @@ tests:
             min: 1
           text:
             - contains: "Build Notes"
-            # Downstream projects: assert a component that your own package ships; this template ships only Polyfill.
             - contains: "Dependency Report"
+            - contains: "Shipped Components"
+            # Downstream projects: assert a component that your own package ships; this template ships only Polyfill.
             - contains: "Polyfill"
 
   # --- CODE QUALITY ---
@@ -265,7 +299,8 @@ tests:
             - does-not-contain-regex: '\[Image:'
 
   # --- REQUIREMENTS DOCUMENT ---
-  # Note: these tests run after ReqStream and do not contribute to OTS requirements evidence.
+  # Note: the first run of this test follows ReqStream pass 1 and is OTS evidence for PrintMark; the final ReqStream
+  # --enforce consumes it, and a second run validates the final document.
 
   - name: PrintMark_RequirementsPdf
     description: "Requirements PDF was generated by PrintMark"
@@ -287,7 +322,8 @@ tests:
             - contains: "Requirements"
 
   # --- TRACE MATRIX ---
-  # Note: these tests run after ReqStream and do not contribute to OTS requirements evidence.
+  # Note: the first run of this test follows ReqStream pass 1 and is OTS evidence for PrintMark; the final ReqStream
+  # --enforce consumes it, and a second run validates the final document.
 
   - name: PrintMark_TraceMatrixPdf
     description: "Trace Matrix PDF was generated by PrintMark"

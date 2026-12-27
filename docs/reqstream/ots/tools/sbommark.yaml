@@ -1,7 +1,7 @@
 ---
 # SbomMark OTS Software Requirements
 #
-# Requirements for the SbomMark SBOM generation tool functionality.
+# Requirements for the SbomMark tool that embeds a software bill of materials (SBOM) in the library package.
 
 sections:
   - title: OTS Software Requirements
@@ -9,16 +9,26 @@ sections:
       - title: SbomMark Requirements
         requirements:
           - id: Template-OTS-SbomMark
-            title: SbomMark shall embed CycloneDX and SPDX SBOMs of the library in its NuGet package.
+            title: >-
+              SbomMark shall embed CycloneDX and SPDX SBOMs in the library package, verify them against the
+              package, extract them as standalone files, and report the dependencies they record.
             justification: |
-              SbomMark generates a CycloneDX 1.6 and an SPDX 2.3 software bill of materials from the
-              restore graph and the files of the Template DotNet Library during `dotnet pack` and
-              embeds both in the package under `_manifest/`, so consumers can see the components
-              that went into the library. The build workflow runs `dotnet sbommark verify` (the
-              SBOMs still describe the files of the package) and `dotnet sbommark check --profile
-              ntia-2021` (the SBOMs carry the NTIA 2021 minimum elements) on the package, and
-              FileAssert validates that the package contains both SBOMs, proving SbomMark executed
-              correctly and produced meaningful output.
+              DemaConsulting.SbomMark.MSBuild runs during 'dotnet pack' and embeds a CycloneDX 1.6 and
+              an SPDX 2.3 SBOM in the NuGet package, naming every shipped file under the component
+              that brought it. The DemaConsulting.SbomMark.Tool command 'sbommark' then verifies that
+              the SBOMs still describe the files of the package and checks them against a conformance
+              profile. It extracts the SBOMs as standalone files that the release attaches as assets,
+              and writes the dependency report, including the build-time components, for the Build
+              Notes. The tool's self-validation covers SBOM generation, package verification,
+              extraction, and the dependency report; FileAssert checks that the package built by CI
+              carries both SBOMs, that the extraction wrote one file of each format, and that the
+              Build Notes report lists the build-time components.
             tags: [ots]
             tests:
-              - SbomMark_NuGetPackageContainsSbom
+              - SbomMarkTool_GenerateBothFormats
+              - SbomMarkTool_VerifyPackage
+              - SbomMarkTool_ExtractSidecars
+              - SbomMarkTool_ReportDependencies
+              - SbomMark_PackageSboms
+              - SbomMark_ExtractedSboms
+              - SbomMark_ReportBuildDependencies

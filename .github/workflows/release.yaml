@@ -52,6 +52,8 @@ jobs:
             10.x
             11.x
 
+      # The package, its symbols package, and its SBOMs extracted by SbomMark
+      # (DemaConsulting.TemplateDotNetLibrary.<version>.cdx.json and .spdx.json) all become release assets.
       - name: Download package artifacts
         uses: actions/download-artifact@v8
         with:
