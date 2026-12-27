@@ -40,6 +40,13 @@ Delegate each group to a sub-agent.
   changes into them, preserve every `[PROJECT-SPECIFIC]` block and the project's checks, fixers, and
   parameters, and keep `-All` doing the full job (see `project-scripts.md`).
 
+# Agent Notes (special handling)
+
+`AGENT-NOTES.md` holds repository data whose entries are managed by the orchestrator agent alone. Compare only its title
+and section headings with the template's: Scaffold may create the file from the template when it is missing, Sync may
+restore a missing section heading, and no mode (nor any sub-agent this agent calls) reads, rewrites, reorders, or
+removes its entries.
+
 # Orchestration
 
 For Audit mode, call an **explore** sub-agent (built-in) per group.
@@ -60,6 +67,7 @@ For each group intersecting the requested scope, call the appropriate sub-agent 
     do not infer item type from path depth alone
   - If a file has no template counterpart, skip it and report it as
     "No template found" — this is not a failure
+  - For `AGENT-NOTES.md`: the *Agent Notes (special handling)* rules above
   - If a file appears in `repository-map.md` but its template cannot be fetched,
     report Result: FAILED and list the affected files
 - **goal**:

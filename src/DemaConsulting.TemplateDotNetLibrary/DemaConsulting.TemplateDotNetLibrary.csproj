@@ -42,7 +42,12 @@
     <!-- SBOM Configuration -->
     <!-- SbomMark embeds a CycloneDX 1.6 and an SPDX 2.3 SBOM under _manifest/ in the package during
          `dotnet pack`. The package id and version come from the nuspec and the supplier defaults to
-         the authors, so no SBOM identity property is needed here.
+         the authors.
+         - SbomMarkRandomIdentity and SbomMarkNamespaceBaseUri make the SBOM identity (SPDX
+           documentNamespace and CycloneDX serialNumber) random for every pack, under a namespace base
+           that this project owns: the identity derived from the name and version alone would be shared
+           by the packages of the three CI operating systems and by every rebuild of a version, although
+           their contents differ. Downstream projects: change the base URI to your repository.
          - SbomMarkConformance selects the conformance profile evaluated while packing; it matches the
            NTIA 2021 profile that the build workflow gates on, which keeps the pack free of the noisier
            default BSI TR-03183-2 findings (the workflow still reports that status, informationally).
@@ -51,6 +56,8 @@
            file for each shipped package that needs one, and remove the Polyfill override if you remove the
            Polyfill package. -->
     <SbomMarkConformance>ntia-2021</SbomMarkConformance>
+    <SbomMarkRandomIdentity>true</SbomMarkRandomIdentity>
+    <SbomMarkNamespaceBaseUri>https://github.com/demaconsulting/TemplateDotNetLibrary/sbom</SbomMarkNamespaceBaseUri>
     <SbomMarkDecorationFile>sbom-decoration.yaml</SbomMarkDecorationFile>
 
     <!-- A stale license review (SBM3046, SBM3049) is a visible warning, not a failed build or dependency bump. -->
@@ -93,8 +100,8 @@ Where to start: `Demo` (the greeting class: `DemoMethod` returns the greeting an
 
   <!-- Build Tool Dependencies -->
   <ItemGroup>
-    <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.6.2" PrivateAssets="All" />
-    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.1.3" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.ApiMark.MSBuild" Version="0.8.0" PrivateAssets="All" />
+    <PackageReference Include="DemaConsulting.SbomMark.MSBuild" Version="0.3.0" PrivateAssets="All" />
     <PackageReference Include="Polyfill" Version="11.4.5" PrivateAssets="All" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.403" PrivateAssets="All" />
   </ItemGroup>

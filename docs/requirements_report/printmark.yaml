@@ -1,5 +1,9 @@
 ---
 # Template DotNet Library Trace Matrix, built by PrintMark
+#
+# Built twice in CI (see repository-map.md, Document Pipeline Notes): the PrintMark OTS requirement lists the
+# FileAssert check of this PDF as a test, so pass 1 compiles it from a non-enforcing ReqStream run, FileAssert checks
+# it, and pass 2 recompiles it after the enforcing ReqStream run.
 printmark: 1
 language: en-US
 theme: [../theme/dema.theme.yaml]

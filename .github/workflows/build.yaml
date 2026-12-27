@@ -165,6 +165,12 @@ jobs:
           --validate
           --results artifacts/versionmark-self-validation-${{ matrix.os }}.trx
 
+      - name: Run SbomMark self-validation
+        run: >
+          dotnet sbommark
+          --validate
+          --results artifacts/sbommark-self-validation-${{ matrix.os }}.trx
+
       # === BUILD AND TEST ===
       # This section builds and tests the project.
       # Downstream projects: Add any additional build or test steps here.
@@ -236,30 +242,49 @@ jobs:
           --configuration Release
           --property:PackageVersion="$VERSION"
 
-      - name: Verify and Check Library Package with SbomMark
-        shell: bash
-        run: |
-          # The SBOMs embedded by `dotnet pack` must still describe the package files (verify)
-          # and satisfy the NTIA 2021 minimum elements (check); either failing fails the build.
-          for nupkg in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
-            dotnet sbommark verify "$nupkg"
-            dotnet sbommark check "$nupkg" --profile ntia-2021
-          done
-
-      - name: Report BSI TR-03183-2 Status of Library Package with SbomMark
-        shell: bash
-        # Informational: BSI TR-03183-2 status stays visible in the log but never fails the job.
-        continue-on-error: true
-        run: |
-          for nupkg in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
-            dotnet sbommark check "$nupkg" --profile bsi-tr-03183-2
-          done
-
       - name: Assert Library Package with FileAssert
         run: >
           dotnet fileassert
           --results artifacts/fileassert-package-${{ matrix.os }}.trx
           package
+
+      # SbomMark embedded a CycloneDX 1.6 and an SPDX 2.3 SBOM in the package during 'dotnet pack'.
+      # 'verify' checks that they still describe every file of the package, and 'check' evaluates
+      # them against the NTIA 2021 minimum elements; either fails the build on a finding.
+      - name: Verify and check package SBOMs with SbomMark
+        shell: bash
+        run: |
+          for package in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
+            dotnet sbommark verify "$package"
+            dotnet sbommark check "$package" --profile ntia-2021
+          done
+
+      # Informational: BSI TR-03183-2 status of the package SBOMs; never fails the job.
+      - name: Report BSI TR-03183-2 status of package SBOMs with SbomMark
+        shell: bash
+        continue-on-error: true
+        run: |
+          for package in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
+            dotnet sbommark check "$package" --profile bsi-tr-03183-2 || true
+          done
+
+      # 'extract' writes the embedded SBOMs next to the package as standalone files that carry the SHA-512 of
+      # the package (DemaConsulting.TemplateDotNetLibrary.<version>.cdx.json and .spdx.json); they are uploaded
+      # with the package, so the release attaches them as assets.
+      - name: Extract package SBOMs with SbomMark
+        shell: bash
+        run: |
+          for package in src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg; do
+            dotnet sbommark extract "$package" --output src/DemaConsulting.TemplateDotNetLibrary/bin/Release
+          done
+
+      # FileAssert asserts that the package carries both SBOM formats and that the extraction wrote exactly
+      # one standalone SBOM of each format, named after the package (OTS evidence for SbomMark).
+      - name: Assert package SBOMs with FileAssert
+        run: >
+          dotnet fileassert
+          --results artifacts/fileassert-sbommark-${{ matrix.os }}.trx
+          sbommark
 
       # === UPLOAD ARTIFACTS ===
       # This section uploads all generated artifacts for use by downstream jobs.
@@ -278,6 +303,8 @@ jobs:
           path: |
             src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.nupkg
             src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.snupkg
+            src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.cdx.json
+            src/DemaConsulting.TemplateDotNetLibrary/bin/Release/*.spdx.json
 
   # Runs CodeQL security and quality analysis, gathering results to include
   # in the code quality report.
@@ -478,11 +505,11 @@ jobs:
           echo "=== Build Notes Report ==="
           cat docs/build_notes/generated/build_notes.md
 
-      # SbomMark reports the SBOM embedded in this run's package (windows build, matching this job's OS).
+      # SbomMark reports the SBOM embedded in this run's package: the ubuntu build, which release.yaml publishes.
       - name: Download package for SBOM report
         uses: actions/download-artifact@v8
         with:
-          name: packages-windows-latest
+          name: packages-ubuntu-latest
           path: sbom-packages
 
       - name: Generate SBOM Report with SbomMark
@@ -494,7 +521,7 @@ jobs:
             echo "Expected exactly one .nupkg, found ${#packages[@]}"; exit 1
           fi
           dotnet sbommark report "${packages[0]}" \
-            --depth 1 --dependencies all --group license \
+            --depth 1 --dependencies all --group license --build-dependencies \
             --output docs/build_notes/generated/sbom.md
 
       - name: Display SBOM Report
@@ -797,12 +824,13 @@ jobs:
           --results artifacts/fileassert-self-validation.trx
 
       # === COMPILE REQUIREMENTS AND TRACE MATRIX ===
-      # This section generates the Requirements and Trace Matrix documents. ReqStream
-      # self-validation runs here, then ReqStream --enforce consumes all previously generated
-      # TRX evidence (including FileAssert results for PrintMark and FileAssert OTS
-      # requirements). PrintMark compiles the final documents, and FileAssert
-      # validates their outputs. These final assertions do not contribute to OTS evidence but
-      # confirm the requirements pipeline produced well-formed documents.
+      # This section generates the Requirements and Trace Matrix documents, the eighth and ninth of the nine
+      # documents that PrintMark compiles. ReqStream self-validation runs here. The documents are produced in
+      # two passes because the PrintMark evidence of these two collections can only exist after they are
+      # compiled: pass 1 reports from all previously generated TRX evidence without enforcing, PrintMark compiles
+      # the two documents, and FileAssert validates them (the evidence for the PrintMark OTS requirement).
+      # Pass 2 runs ReqStream --enforce over the complete evidence, including that FileAssert result, regenerates
+      # the reports, and PrintMark and FileAssert build and validate the final documents again.
       # Downstream projects: Add any additional requirements steps here.
 
       - name: Create requirements output directories
@@ -815,7 +843,7 @@ jobs:
           --validate
           --results artifacts/reqstream-self-validation.trx
 
-      - name: Generate Requirements Report, Justifications, and Trace Matrix
+      - name: Generate Requirements Report, Justifications, and Trace Matrix (pass 1)
         run: >
           dotnet reqstream
           --requirements requirements.yaml
@@ -823,9 +851,8 @@ jobs:
           --report docs/requirements_doc/generated/requirements.md
           --justifications docs/requirements_doc/generated/justifications.md
           --matrix docs/requirements_report/generated/trace_matrix.md
-          --enforce
 
-      - name: Generate Requirements PDF with PrintMark
+      - name: Generate Requirements PDF with PrintMark (pass 1)
         env:
           VERSION: ${{ inputs.version }}
         shell: bash
@@ -837,7 +864,7 @@ jobs:
           --strict
           --output "docs/generated/TemplateDotNetLibrary Requirements.pdf"
 
-      - name: Generate Trace Matrix PDF with PrintMark
+      - name: Generate Trace Matrix PDF with PrintMark (pass 1)
         env:
           VERSION: ${{ inputs.version }}
         shell: bash
@@ -849,10 +876,50 @@ jobs:
           --strict
           --output "docs/generated/TemplateDotNetLibrary Trace Matrix.pdf"
 
-      - name: Assert Requirements Documents with FileAssert
+      - name: Assert Requirements Documents with FileAssert (pass 1)
         run: >
           dotnet fileassert
           --results artifacts/fileassert-requirements.trx
+          requirements
+
+      - name: Enforce requirements and regenerate the reports (pass 2)
+        run: >
+          dotnet reqstream
+          --requirements requirements.yaml
+          --tests "artifacts/**/*.trx"
+          --report docs/requirements_doc/generated/requirements.md
+          --justifications docs/requirements_doc/generated/justifications.md
+          --matrix docs/requirements_report/generated/trace_matrix.md
+          --enforce
+
+      - name: Generate Requirements PDF with PrintMark (pass 2)
+        env:
+          VERSION: ${{ inputs.version }}
+        shell: bash
+        run: >
+          dotnet printmark
+          --project docs/requirements_doc/printmark.yaml
+          --meta version="$VERSION"
+          --meta date="$(date +'%Y-%m-%d')"
+          --strict
+          --output "docs/generated/TemplateDotNetLibrary Requirements.pdf"
+
+      - name: Generate Trace Matrix PDF with PrintMark (pass 2)
+        env:
+          VERSION: ${{ inputs.version }}
+        shell: bash
+        run: >
+          dotnet printmark
+          --project docs/requirements_report/printmark.yaml
+          --meta version="$VERSION"
+          --meta date="$(date +'%Y-%m-%d')"
+          --strict
+          --output "docs/generated/TemplateDotNetLibrary Trace Matrix.pdf"
+
+      - name: Assert Requirements Documents with FileAssert (pass 2)
+        run: >
+          dotnet fileassert
+          --results artifacts/fileassert-requirements-final.trx
           requirements
 
       # === UPLOAD ARTIFACTS ===

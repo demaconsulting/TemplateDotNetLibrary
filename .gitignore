@@ -105,3 +105,8 @@ src/**/api/
 # Agent report files
 AGENT_REPORT_*.md
 .agent-logs/
+
+# OS
+.DS_Store
+Thumbs.db
+*.slnx.user
