@@ -14,7 +14,7 @@ meaningful output.
 ### Verification Approach
 
 PrintMark is verified by evidence from the CI pipeline. Each scenario is a FileAssert assertion that runs
-after PrintMark compiles a specific documentation collection to PDF. A passing pipeline run for all
+after PrintMark compiles a specific documentation collection to PDF with `--strict`. A passing pipeline run for all
 scenarios constitutes evidence that the requirement is satisfied.
 
 ### Test Scenarios
@@ -23,7 +23,7 @@ scenarios constitutes evidence that the requirement is satisfied.
 
 **Scenario**: FileAssert asserts the build-notes PDF file exists, carries the expected metadata, contains
 at least one page, and includes expected document content, including the SBOM section ("Dependency Report"
-and a shipped component).
+and "Shipped Components").
 
 **Expected**: FileAssert exits 0 for the build-notes PDF document.
 
@@ -84,3 +84,29 @@ PrintMark could not find or read.
 **Expected**: FileAssert exits 0 for the user guide PDF document.
 
 **Requirement coverage**: `Template-OTS-PrintMark`.
+
+#### PrintMark_RequirementsPdf
+
+**Scenario**: FileAssert asserts the requirements PDF file exists, carries the expected metadata, contains at least
+one page, and includes expected document content. The requirements documents are compiled after ReqStream pass 1,
+so this result is available to the final ReqStream enforcement.
+
+**Expected**: FileAssert exits 0 for the requirements PDF document.
+
+**Requirement coverage**: `Template-OTS-PrintMark`.
+
+#### PrintMark_TraceMatrixPdf
+
+**Scenario**: FileAssert asserts the trace matrix PDF file exists, carries the expected metadata, contains at least
+one page, and includes expected document content. Like the requirements document, it is compiled after ReqStream
+pass 1 and its result is available to the final ReqStream enforcement.
+
+**Expected**: FileAssert exits 0 for the trace matrix PDF document.
+
+**Requirement coverage**: `Template-OTS-PrintMark`.
+
+### Requirements Coverage
+
+- **`Template-OTS-PrintMark`**: PrintMark_BuildNotesPdf, PrintMark_CodeQualityPdf, PrintMark_ReviewPlanPdf,
+  PrintMark_ReviewReportPdf, PrintMark_DesignPdf, PrintMark_VerificationPdf, PrintMark_UserGuidePdf,
+  PrintMark_RequirementsPdf, PrintMark_TraceMatrixPdf
