@@ -86,6 +86,8 @@ yet cover something.
 - **`fix.ps1`** - Applies the auto-fixers (dotnet format, LintMark, YAML); a fixer run always exits 0.
 - **`build.ps1`** - Builds the solution and runs the tests (`-All` is the full build).
 - **`lint.ps1`** - Runs the lint checks (`-All` is the CI merge gate).
+- **`AGENT-NOTES.md`** - Facts agents discovered in this repository; the orchestrator agent alone manages its entries
+  (template-sync may only create the file or restore missing section headings).
 - **`scripts/ProjectScripts.psm1`** - PowerShell module with the scoping logic the three scripts share.
   Delivered by the Agents release zip and shared verbatim across repositories: never edit it here
   (see *Project Scripts*).
@@ -138,7 +140,8 @@ Specialized agents MUST generate a completion report:
    `{unique-id}` is a short unique suffix (e.g., 8-char hex or timestamp)
 2. Start with `**Result**: (SUCCEEDED|FAILED|INCOMPLETE)` as the first metadata field
 3. Include the agent-specific report sections defined in each agent's prompt
-4. Return the summary to the caller
+4. Return the summary to the caller, naming any surprise that cost effort (tool quirk, false positive, or a gap in
+   the agents or standards) so the orchestrator can record it
 
 Result semantics for orchestrator decision-making:
 

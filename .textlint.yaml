@@ -56,11 +56,13 @@ words:
   - ncipollo
   - nestings
   - netstandard
+  - newpage
   - nullglob
   - pdfa
   - printmark
   - SARIF
   - sbommark
+  - sboms
   - Sensmetry
   - Setext
   - shopt
