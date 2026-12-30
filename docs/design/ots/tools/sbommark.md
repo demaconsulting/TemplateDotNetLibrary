@@ -38,7 +38,9 @@ also sets `SbomMarkDecorationFile`, which names `sbom-decoration.yaml`. That fil
 supplier and manufacturer of the source-only Polyfill package, whose nuspec names only the package as its
 author; a project created from the template adds an override to it for each shipped package that needs one.
 The third-party packages that the project ships carry reviewed concluded licenses (`SbomMarkConclude` items,
-which only cover Polyfill in the template); a project created from the template adds one item for each
+which only cover Polyfill in the template, each with the `Declared` license as its guard and no `Version`, so a
+routine update needs no edit and a package that stops declaring that license raises `SBM3049`); a project created
+from the template adds one item for each
 package it adds. Because the project builds with `TreatWarningsAsErrors`, a generation or packaging warning
 fails the pack, except that a stale license review (`SBM3046`, `SBM3049`) stays a warning; a failed pack
 deletes its package, so that no package without SBOMs can be published.
